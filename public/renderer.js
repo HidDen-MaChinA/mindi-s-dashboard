@@ -1,0 +1,3 @@
+const mindis = window.mindis
+
+
