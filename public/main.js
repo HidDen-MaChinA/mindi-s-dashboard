@@ -3,8 +3,8 @@ const app = electron.app;
 const BrowserWindow = electron.BrowserWindow;
 const path = require('path');
 const url = require('url');
-const { ProductHandlers } = require('./handlers/productHandlers');
 const { DashboardHandlers } = require('./Handlers/DashboardHandlers');
+const { ProductHandlers } = require('./Handlers/ProductHandlers');
 
 let mainWindow;
 
@@ -13,14 +13,15 @@ function createWindow() {
         width: 800,
         height: 600,
         webPreferences: {
-          preload: path.join(__dirname, 'preloads/DashboardPreload.js')
+          preload: path.join(__dirname, './Preloads/ProductPreload.js')
         }
     });
 
     mainWindow.loadURL('http://localhost:3000'); // Load your React app
-    const dashboardHandlers= new DashboardHandlers();
-    dashboardHandlers.promptCUProductHandlers();
-    dashboardHandlers.findAllProductHandler();
+    const productHandlers = new ProductHandlers();
+    productHandlers.createProductHandler();
+    productHandlers.updateProductHandler();
+    productHandlers.findAllProductHandler();
     // mainWindow.webContents.openDevTools(); // Optional: Enable DevTools
 
     mainWindow.on('closed', function() {

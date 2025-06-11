@@ -1,4 +1,4 @@
-import { contextBridge, ipcRenderer } from "electron";
+const { contextBridge, ipcRenderer } =  require("electron");
 
 contextBridge.exposeInMainWorld('products', {
     createProduct: async (product)=>{
@@ -9,5 +9,8 @@ contextBridge.exposeInMainWorld('products', {
     },
     deleteProduct: async (product)=>{
         return await ipcRenderer.invoke("products:deleteProduct", product);
+    },
+    findAllProducts: async ()=>{
+        return await ipcRenderer.invoke("products:findAllProducts");
     },
 })
