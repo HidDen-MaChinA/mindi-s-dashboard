@@ -1,0 +1,14 @@
+.color-list-wrapper{
+    flex: 1 1 0;
+}
+
+.color-fragment{
+    padding: 10px;
+}
+
+.color{
+    display: flex;
+    border-radius: 10px;
+    overflow: hidden;
+    width: fit-content;
+}

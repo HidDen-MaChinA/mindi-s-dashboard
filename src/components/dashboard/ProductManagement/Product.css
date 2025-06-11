@@ -1,0 +1,32 @@
+.product-wrapper{
+    padding: 10px;
+    border-radius: 7px;
+}
+.product-wrapper:hover{
+    filter: brightness(0.95);
+}
+.values-wrapper{
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 5px;
+}
+
+.separator{
+    background-color: rgb(172, 172, 172);
+    padding: 1px;
+}
+
+.reference{
+    text-align: left;
+    width: 100px;
+}
+
+.type{
+    text-align: center;
+    width: 200px;
+}
+
+.stock{
+    text-align: center;
+    width: 50px;
+}
