@@ -1,3 +1,42 @@
 .sidebar-wrapper{
+    background-color: var(--color-one);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0px 4px 9px gray;
+}
+.Logo{
+    padding-top: 30px;
+    padding-left: 10px;
+    padding-right: 40px;
+    font-size: x-large;
+    font-weight: bold;
+    color: white;
+}
+
+.app-type{
+    padding-right: 20px;
+    padding-left: 10px;
+    font-size: large;
+    color: white;
+}
+
+.logout{
+    text-align: left;
+    border: none;
+    color: var(--color-one);
+    background-color: white;
     padding: 10px;
+    border-radius: 10px;
+    width: 100%;
+}
+
+.logout-wrapper{
+    padding: 10px;
+}
+
+.links{
+    flex:1 1 0;
+    overflow-y: auto;
+    margin-top: 20px;
 }
