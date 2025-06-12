@@ -4,16 +4,26 @@ import "./Product.css";
 export function Product(props){
   const {product, variant} = props;
   return (
-    <div style={{backgroundColor: variant ? "#dedede" : "white"}} className="product-wrapper">
-      <div className="values-wrapper">
-          <div className="reference">{product.reference}</div>
-          <div className="separator"/>
-          <div className="type">{product.type}</div>
-          <div className="separator"/>
-          <div className="stock">{product.stock}</div>
-          <div className="separator"/>
-          <ColorList colors={product.colors}/>
-      </div>
-    </div>
-  )
+    <tr
+      style={{ backgroundColor: variant ? "#dedede" : "white" }}
+      className="product-wrapper"
+    >
+      <td className="reference">
+        <div>
+          <span>{product.reference}</span>
+        </div>
+      </td>
+      <td className="type">
+        <div>
+          <span>{product.type}</span>
+        </div>
+      </td>
+      <td className="stock">
+        <div>
+          <span>{product.stock}</span>
+        </div>
+      </td>
+      <ColorList colors={product.colors} />
+    </tr>
+  );
 }

@@ -1,5 +1,5 @@
 .color-list-wrapper{
-    flex: 1 1 0;
+
 }
 
 .color-fragment{
@@ -7,8 +7,16 @@
 }
 
 .color{
-    display: flex;
-    border-radius: 10px;
+    display: inline-block;
+    border-radius: 15px;
+    border: 2px solid rgb(101, 101, 101);
     overflow: hidden;
     width: fit-content;
+}
+
+.description{
+    display: block;
+    max-width: 500px;
+    text-align: justify;
+    text-justify: distribute-all-lines;
 }

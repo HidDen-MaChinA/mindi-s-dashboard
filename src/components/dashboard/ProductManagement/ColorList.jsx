@@ -4,37 +4,37 @@ import {useEffect} from "react";
 export function ColorList(props){
   const {colors} = props;
   return (
-    <div className="color-list-wrapper">
+    <td className="color-list-wrapper">
         {
             colors &&
-            colors.map((color)=>{
+            colors.map((color, i)=>{
                 return (
-                    <Color color={color}/>
+                    <Color key={"color-"+color+"-" + i} color={color}/>
                 )
             })
         }
-    </div>
+    </td>
   )
 }
 
 function Color(props){
     const {color} = props;
    return (
-    <div className="color" >
+    <span className="color" >
         {
-            color.colorFragments.map((colorFragment)=>{
-                return <ColorFragment colorFragment={colorFragment}/>
+            color.colorFragments.map((colorFragment, i)=>{
+                return <ColorFragment key={"color-fragment-"+colorFragment+"-"+i} colorFragment={colorFragment}/>
             })
         }
-    </div>
+    </span>
    ) 
 }
 
 function ColorFragment(props){
     const {colorFragment} = props;
     return (
-        <div style={{
+        <span style={{
             backgroundColor:colorFragment.color
-        }} className="color-fragment"></div>
+        }} className="color-fragment"></span>
     )
 }
