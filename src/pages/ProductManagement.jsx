@@ -1,18 +1,47 @@
 import DashBoardLayout from "../components/dashboard/layout";
-import { useState, useEffect } from "react";
+import { useState, useEffect,useReducer  } from "react";
 import { Product } from "../components/dashboard/ProductManagement/Product";
 import { ProductsWrapper } from "../components/dashboard/ProductManagement/ProductsWrapper";
 import { ProductsTableHeader } from "../components/dashboard/ProductManagement/ProductsTableHeader";
 import { ProductsTableBody } from "../components/dashboard/ProductManagement/ProductsTableBody";
 import ColorsInput from "../components/dashboard/ProductManagement/ColorsInput";
+import CreateProductForm from "../components/dashboard/ProductManagement/CreateProductForm";
+
+
+const reducer = (state, action)=>{
+  switch(action.type){
+    case("SET_REFERENCE"):
+      return {
+        ...state, reference: action.value
+      }
+    case("SET_STOCK"):
+      return {
+        ...state, stock: action.value
+      }
+    case("SET_DESCRIPTION"):
+      return {
+        ...state, description: action.value
+      }
+    case("SET_TYPE"):
+      return {
+        ...state, type: action.value
+      }
+    case("FLUSH"):
+      return productInitialState;
+      
+  }
+}
+const productInitialState = {
+  reference: "",
+  stock: "",
+  description: "",
+  type: ""
+}
 
 export default function ProductManagement() {
-  const [reference, setReference] = useState("");
-  const [stock, setStock] = useState(0);
-  const [description, setDescription] = useState("");
-  const [type, setType] = useState("");
+  const [productFormState, productFormDispatch] = useReducer(reducer, productInitialState);
   const [id, setId] = useState(1);
-  const [colors, setColors] = useState([
+  const initialColorsState = [
     {
       id: 1,
       name: "Color Name",
@@ -23,10 +52,8 @@ export default function ProductManagement() {
         },
       ],
     },
-  ]);
-  useEffect(()=>{
-    console.log(colors)
-  }, [colors])
+  ]
+  const [colors, setColors] = useState(initialColorsState);
 
   const [productsFound, setProductsFound] = useState([
     {
@@ -75,16 +102,19 @@ export default function ProductManagement() {
   };
   const saveProduct = (e) => {
     e.preventDefault();
+    
     window.products
       .createProduct({
-        reference: reference,
-        stock: stock,
-        description: description,
-        type: type,
+        reference: productFormState.reference,
+        stock: productFormState.stock,
+        description: productFormState.description,
+        type: productFormState.type,
         colors: colors,
       })
       .then(() => {
         setId((_) => _ + 1);
+        productFormDispatch({type: "FLUSH"});
+        setColors(initialColorsState)
       });
   };
 
@@ -96,76 +126,36 @@ export default function ProductManagement() {
 
   return (
     <DashBoardLayout focused="Products">
-      <form onSubmit={saveProduct}>
-        <div>
-          <h3>Reference</h3>
-          <input
-            type="text"
-            onChange={(e) => setReference(e.target.value)}
-          />{" "}
-        </div>
-        <div>
-          <h3>Description</h3>
-          <input
-            type="text"
-            onChange={(e) => setDescription(e.target.value)}
-            name=""
-            id=""
-          />
-        </div>
-        <div>
-          <h3>Type</h3>
-          <input
-            type="text"
-            onChange={(e) => setType(e.target.value)}
-            name=""
-            id=""
-          />
-        </div>
-        <div>
-          <h3>stock</h3>
-          <input
-            type="number"
-            onChange={(e) => setStock(e.target.value)}
-            name=""
-            id=""
-          />
-        </div>
-        <button>save Product</button>
-      </form>
-      {colors.map((color, i) => {
-        return (
-          <div
-              key={"color-add-" + i}
-          >
-            <ColorsInput
-              color={color}
-              setColors={setColors}
-            />
-          <button onClick={()=>removeColor(color.id)}>remove color set</button>
-          </div>
-        );
-      })}
-      <button onClick={addNewColor}>add color set</button>
-      <div style={{padding: "10px"}}>
+      <div>
+        <CreateProductForm
+          addNewColor={addNewColor}
+          colors={colors}
+          removeColor={removeColor}
+          setColors={setColors}
+          onSubmit={saveProduct}
+          state={productFormState}
+          dispatch={productFormDispatch}
+        />
+      </div>
+      <div style={{ padding: "10px" }}>
         <ProductsWrapper>
-            <ProductsTableHeader>
-              <th>Reference</th>
-              <th>Type</th>
-              <th>Stock</th>
-              <th>Colors</th>
-            </ProductsTableHeader>
-            <ProductsTableBody>
-              {productsFound.map((product, index) => {
-                return (
-                  <Product
-                    product={product}
-                    variant={index % 2 === 0}
-                    key={"productLine-" + product.id}
-                  />
-                );
-              })}
-            </ProductsTableBody>
+          <ProductsTableHeader>
+            <th>Reference</th>
+            <th>Stock</th>
+            <th>Type</th>
+            <th>Colors</th>
+          </ProductsTableHeader>
+          <ProductsTableBody>
+            {productsFound.map((product, index) => {
+              return (
+                <Product
+                  product={product}
+                  variant={index % 2 === 0}
+                  key={"productLine-" + product.id}
+                />
+              );
+            })}
+          </ProductsTableBody>
         </ProductsWrapper>
       </div>
     </DashBoardLayout>

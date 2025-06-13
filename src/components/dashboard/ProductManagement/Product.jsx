@@ -13,14 +13,14 @@ export function Product(props){
           <span>{product.reference}</span>
         </div>
       </td>
-      <td className="type">
-        <div>
-          <span>{product.type}</span>
-        </div>
-      </td>
       <td className="stock">
         <div>
           <span>{product.stock}</span>
+        </div>
+      </td>
+      <td className="type">
+        <div>
+          <span>{product.type}</span>
         </div>
       </td>
       <ColorList colors={product.colors} />

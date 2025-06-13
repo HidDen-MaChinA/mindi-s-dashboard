@@ -1,27 +1,50 @@
 import "./ColorsInput.css";
-import {useState, useEffect} from "react";
-
+import { useState, useEffect } from "react";
 
 export default function ColorsInput(props) {
   const { setColors, color } = props;
   const [colorFragments, setColorFragments] = useState(color.colorFragments);
   const [name, setName] = useState(color.name);
   const [timeoutId, setTimeoutId] = useState();
+  const [colorsTimeoutId, setColorsTimeoutId] = useState();
   useEffect(() => {
+    if(colorsTimeoutId){
+      clearTimeout(colorsTimeoutId)
+    }
+    const timeout = setTimeout(()=>{
+      setColors((colors) => {
+        const newColors = [...colors];
+        const index = newColors.findIndex((newColor) => {
+          return newColor.id === color.id;
+        });
+        newColors[index] = {
+          ...color,
+          name: name,
+        };
+        return newColors;
+      });
+    }, 1000)
+    setColorsTimeoutId(timeout);
+  }, [name]);
+  useEffect(()=>{
     setColors((colors) => {
       const newColors = [...colors];
       const index = newColors.findIndex((newColor) => {
         return newColor.id === color.id;
       });
-      newColors[index] = { ...color, name: name, colorFragments: colorFragments };
+      newColors[index] = {
+        ...color,
+        colorFragments: colorFragments,
+      };
       return newColors;
     });
-  }, [colorFragments, name]);
-  
-  useEffect(()=>{
+  }, [colorFragments])
+
+
+  useEffect(() => {
     setColorFragments(color.colorFragments);
-    setName(color.name)
-  }, [color])
+    setName(color.name);
+  }, [color]);
 
   const addNewColorFragment = () => {
     const lastColorFragmentId = colorFragments[colorFragments.length - 1].id;
@@ -55,10 +78,10 @@ export default function ColorsInput(props) {
   };
 
   const onChangeHandler = (color, id) => {
-    if(timeoutId !== undefined){
+    if (timeoutId !== undefined) {
       clearTimeout(timeoutId);
     }
-    const value = setTimeout(()=>{
+    const value = setTimeout(() => {
       setColorFragments((colorFragments) => {
         const index = colorFragments.findIndex((colorFragment) => {
           return colorFragment.id === id;
@@ -77,15 +100,17 @@ export default function ColorsInput(props) {
         }
         return colorFragments;
       });
-    }, 1000)
+    }, 1000);
     setTimeoutId(value);
   };
   return (
-    <div style={{ border: "2px solid black" }}>
-      <div>name</div>
+    <div className="colors-input-wrapper">
+      <hr />
       <input
         type="text"
         value={name}
+        className="colors-input-name"
+        placeholder="Color name"
         onChange={(e) => {
           setName(e.target.value);
         }}
@@ -96,31 +121,45 @@ export default function ColorsInput(props) {
             value={colorFragment.color}
             onRemoveEventHandler={removeColorFragment}
             id={colorFragment.id}
-            label={"color " + (index + 1)}
+            label={"Color " + (index + 1)}
             key={colorFragment + index}
             onChangeHandler={onChangeHandler}
           />
         );
       })}
-      <button onClick={addNewColorFragment}>Add Color</button>
+      <AddColorButton onClick={addNewColorFragment}>Add color</AddColorButton>
+    </div>
+  );
+}
+
+function AddColorButton(props) {
+  return (
+    <div className="add-color-btn-wrapper">
+      <span>+</span>
+      <button {...{ ...props, className: "add-color-btn" }} />
     </div>
   );
 }
 
 function ColorInput(props) {
-  const { label, value,onChangeHandler, onRemoveEventHandler, id } = props;
+  const { label, value, onChangeHandler, onRemoveEventHandler, id } = props;
   return (
-    <div>
-      <span>{label}</span>
-      <input
-        onChange={(e) => {
-          onChangeHandler(e.target.value, id);
-        }}
-        value={value}
-        type="color"
-        name=""
-        id=""
-      />
+    <div className="color-input-wrapper">
+      <span>{label} : </span>
+      <div className="color-input">
+        <label htmlFor={"color-input-" + value} style={{ backgroundColor: value }}>
+          <input
+            hidden
+            onChange={(e) => {
+              onChangeHandler(e.target.value, id);
+            }}
+            value={value}
+            type="color"
+            name=""
+            id={"color-input-" + value}
+          />
+        </label>
+      </div>
       <button
         onClick={() => {
           onRemoveEventHandler(id);

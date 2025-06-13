@@ -7,7 +7,7 @@
 
 .products-wrapper{
     border-radius: 15px;
-    max-height: 600px;
+    max-height: 500px;
     overflow: auto;
     box-shadow: 2px 4px 10px rgba(31, 31, 31, 0.256);
     border: 2px solid rgba(132, 132, 132, 0.256);
