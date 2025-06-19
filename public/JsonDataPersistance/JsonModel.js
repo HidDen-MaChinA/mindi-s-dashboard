@@ -2,11 +2,12 @@ import { randomUUID } from "crypto";
 import { readFile, writeFile, readdir } from "original-fs";
 import {join, dirname, } from "path"
 import { TextDecoder } from "util";
+import { app } from "electron";
 
 export function JsonModel(table) {
   this.table = table;
   this.getPath = ()=>{
-    return join(dirname("./JsonModel.js"), "public/JsonDatabase/" + this.table + "/");
+    return join(app.getAppPath(), "public/JsonDatabase/" + this.table + "/");
   }
   this.findById = async (id) => {
     return new Promise((res, rej) => {
@@ -19,8 +20,21 @@ export function JsonModel(table) {
           res(data);
         }
       );
+    }).then((data)=>{
+      return this.uint8ArrayToObj(data)
     });
   };
+  this.findByIds = (ids) =>{
+      return Promise.allSettled(
+        ids.map((id) => {
+          return this.findById(id);
+        })
+      ).then((all)=>{
+        return all.map((each)=>{
+          each.value
+        })
+      });
+  }
   this.findAll = () => {
     return new Promise((res, rej) => {
       readdir(this.getPath(), (err, files) => {
@@ -28,7 +42,6 @@ export function JsonModel(table) {
         res(files);
       });
     }).then((files) => {
-      const something = [];
       return Promise.allSettled(
         files.map((file) => {
           return new Promise((res, rej) => {
@@ -48,9 +61,19 @@ export function JsonModel(table) {
   this.delete = async(obj) => {
   }
   this.crupdate = async (obj) => {
+    let id;
+    let fileName;
+    if(!obj.id){
+      id = randomUUID();
+      obj.id = id
+      fileName = id + ".json";
+    }else{
+      fileName = obj.id + ".json";
+    }
+    
     return new Promise((res, rej) => {
       writeFile(
-        this.getPath() + randomUUID() + ".json",
+        this.getPath() + fileName,
         JSON.stringify(obj),
         (err, data) => {
           if (err) {

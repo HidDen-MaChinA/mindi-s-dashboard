@@ -13,11 +13,12 @@ function createWindow() {
         width: 800,
         height: 600,
         webPreferences: {
-          preload: path.join(__dirname, './Preloads/ProductPreload.js')
+          preload: path.join(__dirname, 'Preloads.js')
         }
     });
 
     mainWindow.loadURL('http://localhost:3000'); // Load your React app
+    // mainWindow.loadFile('./build/index.html');
     const productHandlers = new ProductHandlers();
     productHandlers.createProductHandler();
     productHandlers.updateProductHandler();

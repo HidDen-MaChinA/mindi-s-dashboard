@@ -103,7 +103,7 @@ export default function ProductManagement() {
   const saveProduct = (e) => {
     e.preventDefault();
     
-    window.products
+    window.dashboard
       .createProduct({
         reference: productFormState.reference,
         stock: productFormState.stock,
@@ -119,7 +119,7 @@ export default function ProductManagement() {
   };
 
   useEffect(() => {
-    window.products.findAllProducts().then((data) => {
+    window.dashboard.findAllProducts().then((data) => {
       setProductsFound(data);
     });
   }, [id]);

@@ -2,7 +2,7 @@ import { ipcMain } from "electron";
 import { JsonModel } from "../JsonDataPersistance/JsonModel.js";
 
 export function OrderHandlers() {
-  this.findAllOrders = ()=>{
+  this.findAllOrdersHandler = ()=>{
     ipcMain.handle("orders:findAllOrders", (event, order) => {
       const orders = new JsonModel("orders");
       return orders.findAll();

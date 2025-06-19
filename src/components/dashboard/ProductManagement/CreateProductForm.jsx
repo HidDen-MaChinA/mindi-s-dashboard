@@ -1,37 +1,31 @@
 import ColorsInput from "./ColorsInput";
 import "./CreateProductForm.css";
-import { useState } from "react";
 
 export default function CreateProductForm(props) {
   const { state, dispatch, onSubmit, removeColor,addNewColor , colors, setColors } = props;
-  const [debounce, setDebounce] = useState();
   const handleChange = (e, action) => {
-    if (debounce) {
-      clearTimeout(debounce);
-    }
-    const timeoutId = setTimeout(() => {
-      console.log(state);
       dispatch({ type: action, value: e.target.value });
-    }, 1000);
-    setDebounce(timeoutId);
   };
   return (
     <div className="create-product-form-wrapper">
       <div className="create-product-form">
         <form onSubmit={onSubmit} className="create-product-simple-inputs">
           <CreateProductInput
+            value={state.reference}
             label={"Reference"}
             onChange={(e) => {
               handleChange(e, "SET_REFERENCE");
             }}
           />
           <CreateProductInput
+            value={state.type}
             label={"type"}
             onChange={(e) => {
               handleChange(e, "SET_TYPE");
             }}
           />
           <CreateProductInput
+            value={state.stock}
             label={"stock"}
             onChange={(e) => {
               handleChange(e, "SET_STOCK");
@@ -39,6 +33,7 @@ export default function CreateProductForm(props) {
             type="number"
           />
           <TextArea
+            value={state.description}
             label="Description"
             onChange={(e) => {
               handleChange(e, "SET_DESCRIPTION");
