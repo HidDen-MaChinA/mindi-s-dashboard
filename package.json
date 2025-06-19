@@ -4,7 +4,7 @@
   "private": true,
   "description": "mindi-s application admin dashboard",
   "author": "niainafrancoroberto@gmail.com",
-  "main": "public/main.js",
+  "main": "typescript/build/src/Electron/main.js",
   "dependencies": {
     "@testing-library/dom": "^10.4.0",
     "@testing-library/jest-dom": "^6.6.3",
@@ -18,7 +18,7 @@
   },
   "scripts": {
     "start": "react-scripts start",
-    "start-electron": "electron-forge start",
+    "start-electron": "tsc && electron-forge start",
     "build": "react-scripts build",
     "test": "react-scripts test",
     "eject": "react-scripts eject",
