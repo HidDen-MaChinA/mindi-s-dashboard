@@ -1,0 +1,164 @@
+import DashBoardLayout from "../components/dashboard/layout";
+import { useState, useEffect,useReducer  } from "react";
+import { Product } from "../components/dashboard/ProductManagement/Product";
+import { ProductsWrapper } from "../components/dashboard/ProductManagement/ProductsWrapper";
+import { ProductsTableHeader } from "../components/dashboard/ProductManagement/ProductsTableHeader";
+import { ProductsTableBody } from "../components/dashboard/ProductManagement/ProductsTableBody";
+import ColorsInput from "../components/dashboard/ProductManagement/ColorsInput";
+import CreateProductForm from "../components/dashboard/ProductManagement/CreateProductForm";
+
+
+const reducer = (state, action)=>{
+  switch(action.type){
+    case("SET_REFERENCE"):
+      return {
+        ...state, reference: action.value
+      }
+    case("SET_STOCK"):
+      return {
+        ...state, stock: action.value
+      }
+    case("SET_DESCRIPTION"):
+      return {
+        ...state, description: action.value
+      }
+    case("SET_TYPE"):
+      return {
+        ...state, type: action.value
+      }
+    case("FLUSH"):
+      return productInitialState;
+      
+  }
+}
+const productInitialState = {
+  reference: "",
+  stock: "",
+  description: "",
+  type: ""
+}
+
+export default function ProductManagement() {
+  const [productFormState, productFormDispatch] = useReducer(reducer, productInitialState);
+  const [id, setId] = useState(1);
+  const initialColorsState = [
+    {
+      id: 1,
+      name: "Color Name",
+      colorFragments: [
+        {
+          id: 1,
+          color: "#000000",
+        },
+      ],
+    },
+  ]
+  const [colors, setColors] = useState(initialColorsState);
+
+  const [productsFound, setProductsFound] = useState([
+    {
+      reference: "FCDFD",
+      stock: 2,
+      description: "something",
+      type: "macramer",
+    },
+  ]);
+
+  const addNewColor = () => {
+    const lastColorFragmentId = colors[colors.length - 1].id;
+    setColors((colors) => {
+      const newColors = [...colors];
+      newColors.push({
+        id: lastColorFragmentId + 1,
+        name: "Color Name",
+        colorFragments: [
+          {
+            id: 1,
+            color: "#000000",
+          },
+        ],
+      });
+      return newColors;
+    });
+  };
+
+  const removeColor = (id) => {
+    if (colors.length === 1) {
+      return;
+    }
+    const index = colors.findIndex((color) => {
+      return color.id === id;
+    });
+    if (index < 0) {
+      return;
+    }
+    if (index >= 0) {
+      setColors((colors) => {
+        const newColors = [...colors];
+        newColors.splice(index, 1);
+        return newColors;
+      });
+    }
+  };
+  const saveProduct = (e) => {
+    e.preventDefault();
+    
+    window.dashboard
+      .createProduct({
+        reference: productFormState.reference,
+        stock: productFormState.stock,
+        description: productFormState.description,
+        type: productFormState.type,
+        colors: colors,
+      })
+      .then(() => {
+        setId((_) => _ + 1);
+        productFormDispatch({type: "FLUSH"});
+        setColors(initialColorsState)
+      });
+  };
+
+  useEffect(() => {
+    window.dashboard.findAllProducts().then((data) => {
+      setProductsFound(data);
+    });
+  }, [id]);
+
+  return (
+    <DashBoardLayout focused="Products">
+      <div>
+        <CreateProductForm
+          addNewColor={addNewColor}
+          colors={colors}
+          removeColor={removeColor}
+          setColors={setColors}
+          onSubmit={saveProduct}
+          state={productFormState}
+          dispatch={productFormDispatch}
+        />
+      </div>
+      <div style={{ padding: "10px" }}>
+        <ProductsWrapper>
+          <ProductsTableHeader>
+            <th>Reference</th>
+            <th>Stock</th>
+            <th>Type</th>
+            <th>Colors</th>
+          </ProductsTableHeader>
+          <ProductsTableBody>
+            {productsFound.map((product, index) => {
+              return (
+                <Product
+                  product={product}
+                  variant={index % 2 === 0}
+                  key={"productLine-" + product.id}
+                />
+              );
+            })}
+          </ProductsTableBody>
+        </ProductsWrapper>
+      </div>
+    </DashBoardLayout>
+  );
+}
+

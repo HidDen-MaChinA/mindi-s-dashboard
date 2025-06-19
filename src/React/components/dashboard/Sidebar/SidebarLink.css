@@ -1,0 +1,16 @@
+.sidebar-link{
+    color: white;
+    font-size: medium;
+    padding: 5px;
+    padding-left: 10px;
+    display: block;
+    padding-top: 10px;
+    text-decoration: none;
+    padding-bottom: 10px;
+    background-color: var(--color-one);
+    transition-duration: 500ms;
+}
+
+.sidebar-link:hover{
+    background-color: var(--color-one-darker);
+}

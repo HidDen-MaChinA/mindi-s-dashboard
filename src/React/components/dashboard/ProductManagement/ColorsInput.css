@@ -1,0 +1,58 @@
+.colors-input-wrapper > hr{
+    margin-bottom: 5px;
+    border: 1px solid rgb(160, 152, 152);
+    border-radius: 1px;
+}
+
+.colors-input-wrapper{
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.colors-input-name{
+    padding: 5px;
+    border: 1px solid rgb(213, 213, 213);
+    border-radius: 5px;
+}
+
+.add-color-btn-wrapper{
+    border-radius: 5px;
+    background-color: rgb(227, 227, 227);
+    padding-left: 5px;
+    padding-right: 5px;
+    color: rgb(65, 65, 65);
+    width: fit-content;
+    transition-duration: 500ms;
+}
+
+.add-color-btn-wrapper:hover{
+    filter: brightness(0.9);
+}
+
+.add-color-btn{
+    color: rgb(65, 65, 65);
+    background-color: inherit;
+    border: none;    
+}
+
+.color-input-wrapper{
+    display: flex;
+    flex-direction: row;
+    gap: 5px;
+    align-items: center;
+}
+
+.color-input > label{
+    display: block;
+    border: none;
+    margin: 0;
+    padding: 0;
+    height: 20px;
+    width: 80px;
+    border-radius: 8px;
+}
+
+.color-input-wrapper > span{
+    font-size: smaller;
+}
