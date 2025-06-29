@@ -1,3 +1,4 @@
+import { ColorFragment, ProductColor } from './Product';
 export type Order = {
     id:string,
     price: number
@@ -20,7 +21,7 @@ export type OrderProduct = {
 }
 
 export type PriceBag = {
-    color: string,
-    colorId: number,
+    color: ProductColor,
     productNumber: number
 }
+

@@ -32,11 +32,10 @@ export class OrderHandlers {
             order.products[index].priceBags.forEach((priceBag) => {
               foundProduct.colors.forEach((color) => {
                 if (
-                  priceBag.color === color.name
+                  priceBag.color.name === color.name
                 ) {
                   priceBags.push({
-                    color: color.name,
-                    colorId: color.id,
+                    color: color,
                     productNumber: priceBag.productNumber,
                   });
                 }

@@ -11,10 +11,10 @@ export type Product = {
 export type ProductColor = {
     id:number
     name: string
-    colorFragments: ColorFragments[]
+    colorFragments: ColorFragment[]
 }
 
-export type ColorFragments = {
+export type ColorFragment = {
     id: number
     color: string
 }
