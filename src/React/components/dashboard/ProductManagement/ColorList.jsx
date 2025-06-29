@@ -1,4 +1,3 @@
-import "./ColorList.css";
 import {useEffect} from "react";
 
 export function ColorList(props){
@@ -17,16 +16,16 @@ export function ColorList(props){
   )
 }
 
-function Color(props){
+export function Color(props){
     const {color} = props;
    return (
-    <span className="color" >
+    <div className="overflow-hidden border shadow-sm rounded-lg" >
         {
             color.colorFragments.map((colorFragment, i)=>{
                 return <ColorFragment key={"color-fragment-"+colorFragment+"-"+i} colorFragment={colorFragment}/>
             })
         }
-    </span>
+    </div>
    ) 
 }
 
@@ -35,6 +34,6 @@ function ColorFragment(props){
     return (
         <span style={{
             backgroundColor:colorFragment.color
-        }} className="color-fragment"></span>
+        }} className="p-4"></span>
     )
 }
