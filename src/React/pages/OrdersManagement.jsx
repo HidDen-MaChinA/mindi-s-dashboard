@@ -1,6 +1,7 @@
 import DashBoardLayout from "../components/dashboard/layout";
 import { useState, useReducer, useEffect, useContext } from "react";
 import OrderProduct from "../components/dashboard/OrdersManagement/OrderProduct";
+import Modal from "../components/Modal";
 
 const reducer = (state, action) => {
   switch (action.type) {
@@ -25,7 +26,7 @@ const reducer = (state, action) => {
 const initialOrderState = {
   id: "",
   name: "",
-  status: "",
+  status: 0,
   products: [
     {
       id: "",
@@ -34,8 +35,11 @@ const initialOrderState = {
       price: 1,
       priceBags: [
         {
-          color: "color name",
-          colorId: "colorId",
+          color: {
+            id: 1,
+            name: "",
+            colorFragments: []
+          },
           productNumber: 1,
         },
       ],
@@ -50,9 +54,11 @@ function checkPriceBag(priceBag) {
 function productToFormProduct(product) {
   const priceBags = product.colors.map((color) => {
     return {
-      color: color.name,
-      colorId: color.id + "-" + product.reference + "-" + color.name,
-      colorFragments: color.colorFragments,
+      color: {
+        id: color.id + "-" + product.reference + "-" + color.name,
+        name: color.name,
+        colorFragments: color.colorFragments,
+      },
       productNumber: 0,
     };
   });
@@ -89,6 +95,7 @@ export default function OrdersManagement() {
       });
       return anyindex >= 0;
     });
+    console.log(filteredProducts)
     const arrangedProducts = filteredProducts.map((product) => {
       const filteredPriceBags = product.priceBags.filter((each) => {
         return checkPriceBag(each) != null;
@@ -96,6 +103,7 @@ export default function OrdersManagement() {
       product.priceBags = filteredPriceBags;
       return product;
     });
+    console.log(arrangedProducts)
     window.dashboard.createOrder({
       name: formOrderState.name,
       status: parseInt(formOrderState.status),
@@ -104,17 +112,48 @@ export default function OrdersManagement() {
   };
   return (
     <DashBoardLayout focused={"Orders"}>
-      <CreateOrderForm onSubmit={onSubmit} formOrderState={formOrderState} formOrderStateDispatch={formOrderStateDispatch}/>        
+      <Modal button={
+        <CreateOrderButton>
+          Create
+        </CreateOrderButton>
+      }>
+        <CreateOrderForm onSubmit={onSubmit} formOrderState={formOrderState} formOrderStateDispatch={formOrderStateDispatch}/>        
+      </Modal>
     </DashBoardLayout>
   );
 }
 
+function CreateOrderButton(props){
+  return (
+    <button {...props} className="duration-[500ms] py-2 px-3 hover:brightness-90 rounded-lg bg-blue-500 text-white" />
+  )
+}
+
 function CreateOrderForm(props) {
   const {onSubmit, formOrderState, formOrderStateDispatch} = props;
+  const statues = [
+    {
+      label: "Prod",
+      value: 0,
+    },
+    {
+      label: "To Deliver",
+      value: 1,
+    },
+    {
+      label: "Delivered",
+      value: 2,
+    },
+    {
+      label: "Canceled",
+      value: 3,
+    },
+  ];
   return (
-    <div>
-      <form onSubmit={onSubmit}>
-        <CreateOrderInput
+    <div className="flex gap-3">
+      <form className="flex flex-col justify-between" onSubmit={onSubmit}>
+        <div>
+         <CreateOrderInput
           label={"name"}
           onChange={(e) => {
             formOrderStateDispatch({
@@ -123,23 +162,35 @@ function CreateOrderForm(props) {
             });
           }}
         />
-        <select
-          name=""
-          id=""
-          onChange={(e) => {
-            formOrderStateDispatch({
-              type: "SET_STATUS",
-              value: e.target.value,
-            });
-          }}
-        >
-          <option value="0">Prod</option>
-          <option value="1">To deliver</option>
-          <option value="2">Delivered And Payed</option>
-        </select>
-        <button>save</button>
+        <div>
+          <div>Status</div>
+          {
+            statues.map((status)=>{
+              return (
+                <div key={"status-" + status.label}>
+                  <input
+                    defaultChecked={status.value === 0}
+                    type="radio"
+                    name="status"
+                    value={status.value}
+                    onChange={(e) => {
+                      formOrderStateDispatch({
+                        type: "SET_STATUS",
+                        value: e.target.value,
+                      });
+                    }}
+                  />
+                  <span className="px-2">{status.label}</span>
+                </div>
+              );
+            })
+          }
+        </div>
+         
+        </div>
+        <button className="px-6 text-white mt-2 w-full py-2 rounded-xl bg-blue-600">save</button>
       </form>
-      <div>
+      <div className="overflow-y-auto flex flex-col gap-2 h-[300px]">
         {formOrderState.products.map((product) => {
           return (
             <OrderProduct
@@ -157,9 +208,9 @@ function CreateOrderForm(props) {
 function CreateOrderInput(props) {
   const { label } = props;
   return (
-    <div>
-      <span>{label}</span>
-      <input type="text" {...{ ...props, label: undefined }} />
+    <div className="">
+      <div>{label}</div>
+      <input className="px-3 py-1 shadow-sm rounded-xl border w-[200px]" type="text" {...{ ...props, label: undefined }} />
     </div>
   );
 }
