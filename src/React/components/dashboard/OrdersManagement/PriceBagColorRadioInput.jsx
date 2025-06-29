@@ -1,13 +1,14 @@
 import { useState, useEffect } from "react";
+import { Color } from "../ProductManagement/ColorList";
 
 export function PriceBagColorRadioInput(props) {
   const { product, priceBag, setPriceBags, selected, setSelected } = props;
   const [counter, setCounter] = useState(0);
-  const value = priceBag.colorId;
+  const value = priceBag.color.id;
   useEffect(() => {
     setPriceBags((state) => {
       const index = state.findIndex((each) => {
-        return each.colorId === selected;
+        return each.color.id === selected;
       });
       if (index < 0) {
         return state;
@@ -18,53 +19,78 @@ export function PriceBagColorRadioInput(props) {
     });
   }, [counter]);
   return (
-    <span>
-      <input
-        {...{
-          ...props,
-          type: "radio",
-          onChange: () => {
-              console.log(selected)
-            setSelected(value);
-          },
-          name: product.reference,
-          product: undefined,
-          setPriceBags: undefined,
-          priceBag: undefined,
-        }}
-      />
+    <div className="w-full">
+      <div className="flex gap-3 justify-between">
+        <div className="flex gap-3">
+          <input
+            {...{
+              ...props,
+              type: "radio",
+              onChange: () => {
+                  console.log(selected)
+                setSelected(value);
+              },
+              value: priceBag.color.name,
+              name: product.reference,
+              product: undefined,
+              setPriceBags: undefined,
+              priceBag: undefined,
+            }}
+          />
+          <span className="">
+            {priceBag.color.name}
+          </span>
+        </div>
+        <div>
+          <Color color={priceBag.color}/>
+        </div>
+      </div>
       <div>
         {selected === value && (
-          <div>
-            <button
-              className="p-3 bg-blue-500 text-white rounded-lg"
-              onClick={() => {
-                setCounter((state) => {
-                  if (state + 1 > 99) {
-                    return 99;
-                  }
-                  return state + 1;
-                });
-              }}
-            >
-              Add
-            </button>
-            <span>{counter}</span>
-            <button
-              onClick={() => {
-                setCounter((state) => {
-                  if (state - 1 < 0) {
-                    return 0;
-                  }
-                  return state - 1;
-                });
-              }}
-            >
-              remove
-            </button>
+          <div className="flex flex-col gap-3 mt-3">
+            <div>
+              <span>how many </span>
+              <span className="text-blue-800">{product.reference}</span>
+              <span> with </span>
+              <span className="text-blue-800">{priceBag.color.name}</span>
+              <span> color ?</span>
+            </div>
+            <div className="flex gap-3">
+              <button
+                className="p-2 bg-white text-gray-600 rounded-lg"
+                onClick={() => {
+                  setCounter((state) => {
+                    if (state + 1 > 99) {
+                      return 99;
+                    }
+                    return state + 1;
+                  });
+                }}
+              >
+                Add
+              </button>
+              <div className="flex justify-center items-center">
+                <div>
+                  {counter}
+                </div>
+              </div>
+              <button
+                className="p-2 bg-white text-gray-600 rounded-lg"
+                onClick={() => {
+                  setCounter((state) => {
+                    if (state - 1 < 0) {
+                      return 0;
+                    }
+                    return state - 1;
+                  });
+                }}
+              >
+                remove
+              </button>
+            </div>
           </div>
         )}
       </div>
-    </span>
+    </div>
   );
 }

@@ -12,16 +12,15 @@ export function ColorsChoice(props) {
     });
   }, [priceBags]);
   return (
-    <div>
+    <div className="border flex w-full flex-col gap-1 p-3 rounded-b-xl">
       {priceBags.map((priceBag) => {
         return (
-          <div key={"colors-choice-" + priceBag.color}>
-            <span>{priceBag.color}</span>
+          <div className="flex gap-3 flex-1 bg-gray-200 rounded-xl px-3 py-2" key={"colors-choice-" + priceBag.color.name}>
             <PriceBagColorRadioInput
               selected={selected}
               setSelected={setSelected}
               setPriceBags={setPriceBags}
-              key={priceBag.id + "pricebag" + priceBag.color}
+              key={priceBag.id + "pricebag" + priceBag.color.name}
               priceBag={priceBag}
               product={product}
             />
