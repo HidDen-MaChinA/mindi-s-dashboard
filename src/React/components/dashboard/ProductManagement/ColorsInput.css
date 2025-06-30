@@ -43,16 +43,6 @@
     align-items: center;
 }
 
-.color-input > label{
-    display: block;
-    border: none;
-    margin: 0;
-    padding: 0;
-    height: 20px;
-    width: 80px;
-    border-radius: 8px;
-}
-
 .color-input-wrapper > span{
     font-size: smaller;
 }

@@ -104,12 +104,11 @@ export default function ColorsInput(props) {
     setTimeoutId(value);
   };
   return (
-    <div className="colors-input-wrapper">
-      <hr />
+    <div className="flex w-full flex-col gap-2">
       <input
         type="text"
         value={name}
-        className="colors-input-name"
+        className="py-1 px-2 w-full border rounded-xl"
         placeholder="Color name"
         onChange={(e) => {
           setName(e.target.value);
@@ -134,9 +133,9 @@ export default function ColorsInput(props) {
 
 function AddColorButton(props) {
   return (
-    <div className="add-color-btn-wrapper">
+    <div className="bg-gray-200 w-fit px-1 text-gray-600 rounded-lg">
       <span>+</span>
-      <button {...{ ...props, className: "add-color-btn" }} />
+      <button {...props} />
     </div>
   );
 }
@@ -146,8 +145,10 @@ function ColorInput(props) {
   return (
     <div className="color-input-wrapper">
       <span>{label} : </span>
-      <div className="color-input">
-        <label htmlFor={"color-input-" + value} style={{ backgroundColor: value }}>
+      <div>
+        <label htmlFor={"color-input-" + value} className="flex gap-1 items-center border rounded-md p-1" >
+          <div style={{ backgroundColor: value }} className="w-[20px] h-[20px] rounded-md"></div>
+          <div>{value}</div>
           <input
             hidden
             onChange={(e) => {
@@ -161,11 +162,12 @@ function ColorInput(props) {
         </label>
       </div>
       <button
+        className="rounded-md py-1 px-2 bg-red-500 text-white"
         onClick={() => {
           onRemoveEventHandler(id);
         }}
       >
-        remove
+        X
       </button>
     </div>
   );

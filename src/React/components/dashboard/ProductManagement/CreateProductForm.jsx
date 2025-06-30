@@ -7,57 +7,87 @@ export default function CreateProductForm(props) {
       dispatch({ type: action, value: e.target.value });
   };
   return (
-    <div className="create-product-form-wrapper">
-      <div className="create-product-form">
-        <form onSubmit={onSubmit} className="create-product-simple-inputs">
+    <div className="relative">
+      <div className="flex w-full">
+      <form className="flex flex-col gap-1 p-2" onSubmit={onSubmit} >
           <CreateProductInput
             value={state.reference}
-            label={"Reference"}
+            placeholder="MCR071"
+            label={"Reference :"}
             onChange={(e) => {
               handleChange(e, "SET_REFERENCE");
             }}
           />
           <CreateProductInput
             value={state.type}
-            label={"type"}
+            placeholder="Macramer, Fleur"
+            label={"Type :"}
             onChange={(e) => {
               handleChange(e, "SET_TYPE");
             }}
           />
           <CreateProductInput
             value={state.stock}
-            label={"stock"}
+            placeholder="0"
+            label={"Stock :"}
             onChange={(e) => {
               handleChange(e, "SET_STOCK");
             }}
             type="number"
           />
+          <CreateProductPriceInput
+            value={state.price}
+            placeholder="10000"
+            label={"Price:"}
+            onChange={(e) => {
+              handleChange(e, "SET_PRICE");
+            }}
+            type="number"
+          />
           <TextArea
             value={state.description}
-            label="Description"
+            label="Description :"
+            placeholder="Product Description..."
             onChange={(e) => {
               handleChange(e, "SET_DESCRIPTION");
             }}
           />
-          <button>save</button>
+          <button className="p-2 mt-3 bg-blue-500 text-white rounded-lg">save</button>
         </form>
-        <div className="create-product-color-input-form-wrapper">
-            <div className="create-product-color-input-form">
-            <div className="add-new-color-btn-wrapper">
-              <button onClick={addNewColor}>addColor</button>
+        <div className="flex">
+            <div className="p-4 flex flex-col gap-3">
+            <div className="flex w-full justify-end">
+              <button className="p-1 bg-gray-200 text-gray-600 rounded-lg" onClick={addNewColor}> + Add Color Set</button>
             </div>
-            {colors.map((color, i) => {
-              return (
-                <div key={"color-add-" + i}>
-                  <ColorsInput color={color} setColors={setColors} />
-                  <button onClick={() => removeColor(color.id)}>
-                    remove color set
-                  </button>
-                </div>
-              );
-            })}
+            <div className="max-h-[350px] overflow-y-auto">
+              {colors.map((color, i) => {
+                return (
+                  <div className="p-3 rounded-xl border relative" key={"color-add-" + i}>
+                    <div className="pt-4">
+                      <ColorsInput color={color} setColors={setColors} />
+                    </div>
+                    <button className="text-gray-600 absolute top-0 w-[25px] h-[25px] rounded-lg hover:bg-gray-200 duration-[500ms] right-0" onClick={() => removeColor(color.id)}>
+                      x
+                    </button>
+                  </div>
+                );
+              })}
+            </div>
           </div>
         </div>
+      </div>
+    </div>
+  );
+}
+
+function CreateProductPriceInput(props){
+  const { label } = props;
+  return (
+    <div className="w-full">
+      <div>{label}</div>
+      <div className="flex relative border shadow-md rounded-lg w-full">
+        <input className="px-3 flex-1 py-1 border rounded-l-lg" type="text" {...{ ...props, label: undefined }} />
+        <div className="h-full py-1 px-3 border rounded-r-lg">Ar</div>
       </div>
     </div>
   );
@@ -66,15 +96,18 @@ export default function CreateProductForm(props) {
 function TextArea(props) {
   const { label } = props;
   return (
-    <div className="create-product-input-wrapper">
-      <span>{label}</span>
-      <textarea
-        rows={4}
-        cols={10}
-        name={label}
-        type="text"
-        {...{ ...props, label: undefined }}
-      />
+    <div>
+      <div>{label}</div>
+      <div className="border-[1px] mt-1 shadow-md rounded-lg">
+        <textarea
+          className="w-[500px] rounded-lg"
+          rows={4}
+          cols={10}
+          name={label}
+          type="text"
+          {...{ ...props, label: undefined }}
+        />
+      </div>
     </div>
   );
 }
@@ -82,9 +115,9 @@ function TextArea(props) {
 function CreateProductInput(props) {
   const { label } = props;
   return (
-    <div className="create-product-input-wrapper">
-      <span>{label}</span>
-      <input type="text" {...{ ...props, label: undefined }} />
+    <div className="w-full">
+      <div>{label}</div>
+      <input className="px-3 w-full mt-1 py-1 border rounded-lg shadow-md" type="text" {...{ ...props, label: undefined }} />
     </div>
   );
 }

@@ -19,7 +19,7 @@ export function ColorList(props){
 export function Color(props){
     const {color} = props;
    return (
-    <div className="overflow-hidden border shadow-sm rounded-lg" >
+    <div className="overflow-hidden flex h-[30px] w-[70px] border shadow-sm rounded-lg" >
         {
             color.colorFragments.map((colorFragment, i)=>{
                 return <ColorFragment key={"color-fragment-"+colorFragment+"-"+i} colorFragment={colorFragment}/>
@@ -34,6 +34,6 @@ function ColorFragment(props){
     return (
         <span style={{
             backgroundColor:colorFragment.color
-        }} className="p-4"></span>
+        }} className="flex-1"></span>
     )
 }
