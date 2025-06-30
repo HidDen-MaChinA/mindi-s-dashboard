@@ -1,6 +1,25 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import OrderProduct from "./OrderProduct";
 
+
+function ComputedTotal(props){
+    const {products} = props
+    const [value, setValue] = useState(0);
+    useEffect(()=>{
+        const productsTotalPrices = products.map((product)=>{
+            const price = product.price;
+            const totalProductNumber = product.priceBags.reduce((a,b)=>a.productNumber + b.productNumber)
+            return price * totalProductNumber;
+        })
+        const total = productsTotalPrices.reduce((a,b)=>a+b);
+        setValue(total)
+    }, [products])
+    return (
+        <div>
+            {value}
+        </div>
+    )
+}
 
 export function CreateOrderForm(props) {
   const {onSubmit, formOrderState, formOrderStateDispatch} = props;
@@ -24,13 +43,21 @@ export function CreateOrderForm(props) {
     },
   ];
   
-  
   return (
     <div className="flex gap-3">
       <form className="flex flex-col justify-between" onSubmit={onSubmit}>
         <div>
           <CreateOrderInput
-            label={"name"}
+            label={"Name"}
+            onChange={(e) => {
+              formOrderStateDispatch({
+                type: "SET_NAME",
+                value: e.target.value,
+              });
+            }}
+          />
+          <CreateOrderInput
+            label={"Location"}
             onChange={(e) => {
               formOrderStateDispatch({
                 type: "SET_NAME",
@@ -61,9 +88,14 @@ export function CreateOrderForm(props) {
             })}
           </div>
         </div>
-        <button className="px-6 text-white mt-2 w-full py-2 rounded-xl bg-blue-600">
-          save
-        </button>
+        <div>
+            <div>
+                <ComputedTotal products={formOrderState.products}/>
+            </div>
+            <button className="px-6 text-white mt-2 w-full py-2 rounded-xl bg-blue-600">
+              save
+            </button>
+        </div>
       </form>
       <div className="flex flex-col">
         <div className="flex gap-2 shadow-md w-full items-center bg-blue-500 px-3 p-2 rounded-xl">
