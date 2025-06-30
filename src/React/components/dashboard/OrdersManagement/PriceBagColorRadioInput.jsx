@@ -3,7 +3,7 @@ import { Color } from "../ProductManagement/ColorList";
 
 export function PriceBagColorRadioInput(props) {
   const { product, priceBag, setPriceBags, selected, setSelected } = props;
-  const [counter, setCounter] = useState(0);
+  const [counter, setCounter] = useState(priceBag.productNumber);
   const value = priceBag.color.id;
   useEffect(() => {
     setPriceBags((state) => {
