@@ -1,16 +1,17 @@
 import { ColorFragment, ProductColor } from './Product';
 export type Order = {
-    id:string,
+    id:string
     price: number
 } & CreateOrder
 
 export type CreateOrder = {
-    name: string,
-    status: OrderStatus;
+    location: string
+    name: string
+    status: OrderStatus
     products: OrderProduct[]
 }
 export enum OrderStatus {
-    "Prod", "To_deliver", "Delivered"
+    "Prod", "To_deliver", "Delivered", "Canceled"
 }
 export type OrderProduct = {
     id: string,
