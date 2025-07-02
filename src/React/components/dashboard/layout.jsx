@@ -3,7 +3,7 @@ import { SidebarLink } from "./Sidebar/SidebarLink";
 import "./layout.css";
 
 export default function DashBoardLayout(props){
-    const {children, focused} = props;
+    const {children, focused, location} = props;
     const routeNames = ["Products", "Orders"];
     return(
         <div className="dashboard-layout">
@@ -14,9 +14,14 @@ export default function DashBoardLayout(props){
                     })
                 }
             </Sidebar>
-            <main className="dashboard-main">
-                {children}
-            </main>
+                <main className="dashboard-main">
+                    <div className="border-b p-3 shadow-md">
+                        <div className="text-xl">
+                            {location || focused}
+                        </div>
+                    </div>
+                    {children}
+                </main>
         </div>
     );
 }
