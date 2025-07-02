@@ -1,5 +1,5 @@
 import { randomUUID } from "crypto";
-import { readFile, writeFile, readdir } from "original-fs";
+import { readFile, writeFile, readdir, unlinkSync, unlink  } from "original-fs";
 import {join, dirname, } from "path"
 import { TextDecoder } from "util";
 import { app } from "electron";
@@ -10,6 +10,9 @@ export class JsonModel <T> {
     this.table = table;
   }
   private getPath = ()=>{
+    if(this.table.match("../")){
+      throw new Error("attempt to write file outside bound");
+    }
     return join(app.getAppPath(), "public/JsonDatabase/" + this.table + "/");
   }
   public findById = async (id:string) => {
@@ -67,7 +70,15 @@ export class JsonModel <T> {
     });
   };
 
-  public delete = async(obj: T) => {
+  public delete = (obj: T & {id: string}) => {
+    return new Promise((res, rej) => {
+      unlink(this.getPath() + obj.id + ".json", (err) => {
+        if (err) {
+          rej(err)
+        }
+        res("file deleted")
+      });
+    });
   }
   public crupdate = async (obj: T & {id: string}) => {
     let id;
