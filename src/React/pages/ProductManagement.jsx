@@ -19,10 +19,6 @@ const reducer = (state, action)=>{
       return {
         ...state, stock: parseInt(action.value)
       }
-    case("SET_DESCRIPTION"):
-      return {
-        ...state, description: action.value
-      }
     case("SET_PRICE"):
       return {
         ...state, price: action.value
@@ -40,13 +36,13 @@ const productInitialState = {
   reference: "",
   stock: 0,
   price: 0,
-  description: "",
   type: ""
 }
 
 export default function ProductManagement() {
   const [productFormState, productFormDispatch] = useReducer(reducer, productInitialState);
   const [id, setId] = useState(1);
+  const [search, setSearch] = useState("");
   const initialColorsState = [
     {
       id: 1,
@@ -114,7 +110,6 @@ export default function ProductManagement() {
         reference: productFormState.reference,
         stock: parseInt(productFormState.stock),
         price: parseInt(productFormState.price),
-        description: productFormState.description,
         type: productFormState.type,
         colors: colors,
       })
@@ -134,7 +129,18 @@ export default function ProductManagement() {
   return (
     <DashBoardLayout focused="Products">
       <div className="flex flex-col">
-       <div className="px-2 pt-2 flex justify-end">
+       <div className="px-2 pt-2 flex justify-between">
+          <div className="flex bg-blue-500 p-2 gap-2 rounded-xl  items-center">
+            <div className="text-white">Search : </div>
+            <input
+              onChange={(e) => {
+                setSearch(e.target.value);
+              }}
+              type="text"
+              className="border px-3 py-1 rounded-xl shadow-md text-black"
+              placeholder="Product reference..."
+            />
+          </div>
         <Modal button={
           <CreateProductButton>
             Create
@@ -161,7 +167,7 @@ export default function ProductManagement() {
             <th>Actions</th>
           </ProductsTableHeader>
           <ProductsTableBody>
-            {productsFound.map((product) => {
+            {productsFound.filter((product)=>product.reference.match(search)).map((product) => {
               return (
                 <ProductTableRow
                   product={product}
