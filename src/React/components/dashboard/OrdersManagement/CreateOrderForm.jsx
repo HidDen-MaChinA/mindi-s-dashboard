@@ -55,6 +55,7 @@ export function CreateOrderForm(props) {
         <div>
           <CreateOrderInput
             label={"Name"}
+            placeholder="Order name"
             onChange={(e) => {
               formOrderStateDispatch({
                 type: "SET_NAME",
@@ -64,9 +65,10 @@ export function CreateOrderForm(props) {
           />
           <CreateOrderInput
             label={"Location"}
+            placeholder="Delivery location"
             onChange={(e) => {
               formOrderStateDispatch({
-                type: "SET_NAME",
+                type: "SET_Location",
                 value: e.target.value,
               });
             }}
@@ -108,6 +110,7 @@ export function CreateOrderForm(props) {
             onChange={(e) => {
               setSearch(e.target.value);
             }}
+            placeholder="Reference..."
             type="text"
             className="flex-1 py-1 px-2 border rounded-lg"
           />

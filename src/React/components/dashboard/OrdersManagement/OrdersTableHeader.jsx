@@ -1,3 +1,3 @@
 export function OrdersTableHeader(props){
-  return <thead><tr>{props.children}</tr></thead>
+  return <thead><tr className="border-b border-b-gray-300">{props.children}</tr></thead>
 }
