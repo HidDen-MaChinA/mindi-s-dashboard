@@ -28,7 +28,7 @@ export function OrderRow(props){
         </div>
       </td>
       <td className="text-center">
-         {computeOrderTotal(order.products)} 
+         {order.price} 
       </td>
       <td className="text-center">
         23
@@ -55,14 +55,4 @@ function OrderStatus(props){
       return <div className="bg-yellow-300 p-1 text-center rounded-lg">{status.label}</div>;    
   }
   return <div className="bg-gray-300 p-1 text-center rounded-lg">Unknown</div>;
-}
-
-function computeOrderTotal(products){
-  const productsTotalPrices = products.map((product)=>{
-      const price = product.price;
-      const totalProductNumber = product.priceBags.map(priceBag=>priceBag.productNumber).reduce((a,b)=>a+ b)
-      return price * totalProductNumber;
-  })
-  const total = productsTotalPrices.reduce((a,b)=>a+b);
-  return total;
 }
