@@ -138,14 +138,21 @@ export default function OrdersManagement() {
         <div className="flex relative items-center justify-between">
           <div className="flex bg-blue-500 p-2 gap-2 rounded-xl  items-center">
             <div className="text-white">Search : </div>
-            <input onChange={(e)=>{setSearch(e.target.value)}} type="text" className="border px-3 py-1 rounded-xl shadow-md text-black" placeholder="Order name..." />
+            <input
+              onChange={(e) => {
+                setSearch(e.target.value);
+              }}
+              type="text"
+              className="border px-3 py-1 rounded-xl shadow-md text-black"
+              placeholder="Order name..."
+            />
           </div>
-          <Modal button={
-            <CreateOrderButton>
-              Create
-            </CreateOrderButton>
-          }>
-            <CreateOrderForm onSubmit={onSubmit} formOrderState={formOrderState} formOrderStateDispatch={formOrderStateDispatch}/>        
+          <Modal button={<CreateOrderButton>Create</CreateOrderButton>}>
+            <CreateOrderForm
+              onSubmit={onSubmit}
+              formOrderState={formOrderState}
+              formOrderStateDispatch={formOrderStateDispatch}
+            />
           </Modal>
         </div>
         <div className="p-3 w-full rounded-lg border">
@@ -158,20 +165,29 @@ export default function OrdersManagement() {
               <th>Actions</th>
             </OrdersTableHeader>
             <OrdersTableBody>
-              {
-                orders.filter((order)=>{
-                  if(search.length === 0){
+              {orders
+                .filter((order) => {
+                  if (search.length === 0) {
                     return true;
                   }
                   return order.name.match(search);
-                }).map((order)=>{
+                })
+                .map((order) => {
                   return (
-                    <OrderRow setShouldReRender={setShouldReRender} key={"table-orders-" + order.id} order={order}/>
-                  )
-                })    
-              }
+                    <OrderRow
+                      setShouldReRender={setShouldReRender}
+                      key={"table-orders-" + order.id}
+                      order={order}
+                    />
+                  );
+                })}
             </OrdersTableBody>
           </OrdersTable>
+          {orders.length === 0 && (
+            <div className="text-center p-3 text-gray-500 w-full">
+              There are no order to manage
+            </div>
+          )}
         </div>
       </div>
     </DashBoardLayout>
