@@ -1,4 +1,4 @@
-import { CreateOrder, Order, PriceBag } from '@electron-types/Order';
+import { CreateOrder, Order, OrderProduct, PriceBag } from '@electron-types/Order';
 import { ipcMain } from "electron";
 import { JsonModel } from "../JsonDataPersistance/JsonModel";
 import { Product } from '@electron-types/Product';
@@ -13,7 +13,7 @@ export class OrderHandlers {
 
   public crupdateOrderHandler = () => {
       ipcMain.handle("orders:createOrder", async (event, order: Order) => {
-        const orders = new JsonModel<CreateOrder>("orders");
+        const orders = new JsonModel<Order>("orders");
         const products = new JsonModel<Product>("products");
         if (order.id) {
           const foundorder = await orders.findById(order.id);
@@ -54,12 +54,24 @@ export class OrderHandlers {
             id: order.id,
             name: order.name,
             status: order.status,
+            price: computeOrderTotal(order.products),
             location: order.location,
             products: formatedFoundProducts,
           });
         });
       });
     };
+}
+
+
+function computeOrderTotal(products: OrderProduct[]) : number{
+  const productsTotalPrices = products.map((product)=>{
+      const price = product.price;
+      const totalProductNumber = product.priceBags.map(priceBag=>priceBag.productNumber).reduce((a,b)=>a+ b)
+      return price * totalProductNumber;
+  })
+  const total = productsTotalPrices.reduce((a,b)=>a+b);
+  return total;
 }
 
 // Order schema 
