@@ -44,14 +44,6 @@ export default function CreateProductForm(props) {
             }}
             type="number"
           />
-          <TextArea
-            value={state.description}
-            label="Description :"
-            placeholder="Product Description..."
-            onChange={(e) => {
-              handleChange(e, "SET_DESCRIPTION");
-            }}
-          />
           <button className="p-2 mt-3 bg-blue-500 text-white rounded-lg">save</button>
         </form>
         <div className="flex">
@@ -88,25 +80,6 @@ function CreateProductPriceInput(props){
       <div className="flex relative border shadow-md rounded-lg w-full">
         <input className="px-3 flex-1 py-1 border rounded-l-lg" type="text" {...{ ...props, label: undefined }} />
         <div className="h-full py-1 px-3 border rounded-r-lg">Ar</div>
-      </div>
-    </div>
-  );
-}
-
-function TextArea(props) {
-  const { label } = props;
-  return (
-    <div>
-      <div>{label}</div>
-      <div className="border-[1px] mt-1 shadow-md rounded-lg">
-        <textarea
-          className="w-[500px] rounded-lg"
-          rows={4}
-          cols={10}
-          name={label}
-          type="text"
-          {...{ ...props, label: undefined }}
-        />
       </div>
     </div>
   );

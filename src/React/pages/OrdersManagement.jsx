@@ -89,6 +89,7 @@ export default function OrdersManagement() {
   );
   const [orders, setOrders] = useState([]);
   const [shouldReRender, setShouldReRender] = useState([]);
+  const [search, setSearch] = useState("");
 
   useEffect(() => {
     window.dashboard.findAllProducts().then((res) => {
@@ -121,7 +122,6 @@ export default function OrdersManagement() {
       product.priceBags = filteredPriceBags;
       return product;
     });
-    console.log(arrangedProducts)
     window.dashboard.createOrder({
       location: formOrderState.location,
       name: formOrderState.name,
@@ -138,7 +138,7 @@ export default function OrdersManagement() {
         <div className="flex relative items-center justify-between">
           <div className="flex bg-blue-500 p-2 gap-2 rounded-xl  items-center">
             <div className="text-white">Search : </div>
-            <input type="text" className="border px-3 py-1 rounded-xl shadow-md text-black" placeholder="Order name..." />
+            <input onChange={(e)=>{setSearch(e.target.value)}} type="text" className="border px-3 py-1 rounded-xl shadow-md text-black" placeholder="Order name..." />
           </div>
           <Modal button={
             <CreateOrderButton>
@@ -158,7 +158,12 @@ export default function OrdersManagement() {
             </OrdersTableHeader>
             <OrdersTableBody>
               {
-                orders.map((order)=>{
+                orders.filter((order)=>{
+                  if(search.length === 0){
+                    return true;
+                  }
+                  return order.name.match(search);
+                }).map((order)=>{
                   return (
                     <OrderRow key={"table-orders-" + order.id} order={order}/>
                   )
