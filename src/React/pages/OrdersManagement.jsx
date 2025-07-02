@@ -17,6 +17,8 @@ const reducer = (state, action) => {
       return { ...state, products: action.value };
     case "SET_LOCATION":
       return { ...state, location: action.value };
+    case "FLUSH":
+      return initialOrderState;
     case "UPDATE_PRODUCT":
       const index = state.products.findIndex((product) => {
         return product.id === action.value.id;
@@ -86,6 +88,7 @@ export default function OrdersManagement() {
     initialOrderState
   );
   const [orders, setOrders] = useState([]);
+  const [shouldReRender, setShouldReRender] = useState([]);
 
   useEffect(() => {
     window.dashboard.findAllProducts().then((res) => {
@@ -94,13 +97,13 @@ export default function OrdersManagement() {
       });
       formOrderStateDispatch({ type: "SET_PRODUCTS", value: formProducts });
     });
-  }, []);
+  }, [shouldReRender]);
 
   useEffect(() => {
     window.dashboard.findAllOrders().then((foundOrders)=>{
       setOrders(foundOrders)
     })
-  }, [])
+  }, [shouldReRender])
 
   const onSubmit = (e) => {
     e.preventDefault();
@@ -123,13 +126,20 @@ export default function OrdersManagement() {
       location: formOrderState.location,
       name: formOrderState.name,
       status: parseInt(formOrderState.status),
-      products: arrangedProducts,
+      products: arrangedProducts
+    }).finally(()=>{
+      formOrderStateDispatch({type:"FLUSH"})
+      setShouldReRender([]);
     });
   };
   return (
     <DashBoardLayout focused={"Orders"}>
       <div className="p-3 flex flex-col gap-3">
-        <div className="flex justify-end">
+        <div className="flex relative items-center justify-between">
+          <div className="flex bg-blue-500 p-2 gap-2 rounded-xl  items-center">
+            <div className="text-white">Search : </div>
+            <input type="text" className="border px-3 py-1 rounded-xl shadow-md text-black" placeholder="Order name..." />
+          </div>
           <Modal button={
             <CreateOrderButton>
               Create

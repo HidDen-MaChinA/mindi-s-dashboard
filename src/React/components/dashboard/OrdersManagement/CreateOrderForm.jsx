@@ -68,7 +68,7 @@ export function CreateOrderForm(props) {
             placeholder="Delivery location"
             onChange={(e) => {
               formOrderStateDispatch({
-                type: "SET_Location",
+                type: "SET_LOCATION",
                 value: e.target.value,
               });
             }}

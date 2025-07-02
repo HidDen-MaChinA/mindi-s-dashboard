@@ -20,7 +20,7 @@ export function PriceBagColorRadioInput(props) {
   }, [counter]);
   return (
     <div className="w-full">
-      <div className="flex gap-3 justify-between">
+      <div className="flex gap-3 items-center justify-between">
         <div className="flex gap-3">
           <input
             {...{
@@ -41,9 +41,7 @@ export function PriceBagColorRadioInput(props) {
             {priceBag.color.name}
           </span>
         </div>
-        <div>
-          <Color color={priceBag.color}/>
-        </div>
+        <Color color={priceBag.color}/>
       </div>
       <div>
         {selected === value && (

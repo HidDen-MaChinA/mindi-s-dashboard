@@ -31,7 +31,7 @@ export function OrderRow(props){
          {order.price} 
       </td>
       <td className="text-center">
-        23
+        {order.products.length}
       </td>
       <td>
         <OrderStatus status={
