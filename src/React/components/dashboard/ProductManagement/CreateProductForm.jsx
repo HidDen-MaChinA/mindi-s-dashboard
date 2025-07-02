@@ -59,7 +59,7 @@ export default function CreateProductForm(props) {
             <div className="flex w-full justify-end">
               <button className="p-1 bg-gray-200 text-gray-600 rounded-lg" onClick={addNewColor}> + Add Color Set</button>
             </div>
-            <div className="max-h-[350px] overflow-y-auto">
+            <div className="max-h-[350px] flex flex-col gap-3 overflow-y-auto">
               {colors.map((color, i) => {
                 return (
                   <div className="p-3 rounded-xl border relative" key={"color-add-" + i}>

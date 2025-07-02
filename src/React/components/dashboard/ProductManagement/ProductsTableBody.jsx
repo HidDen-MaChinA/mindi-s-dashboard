@@ -1,8 +1,7 @@
-import "./ProductsTableBody.css";
 
 export function ProductsTableBody(props){
     return (
-        <tbody className="products-table-body">
+        <tbody className="overflow-hidden">
             {props.children}
         </tbody>
     )

@@ -1,7 +1,0 @@
-.products-table-header{
-    position: sticky;
-    height: 25px;
-    background-color: var(--color-one);
-    top: 0;
-    z-index: 10;
-}

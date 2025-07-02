@@ -1,4 +1,3 @@
-import "./ColorsInput.css";
 import { useState, useEffect } from "react";
 
 export default function ColorsInput(props) {
@@ -143,9 +142,9 @@ function AddColorButton(props) {
 function ColorInput(props) {
   const { label, value, onChangeHandler, onRemoveEventHandler, id } = props;
   return (
-    <div className="color-input-wrapper">
+    <div className="flex gap-1 items-center">
       <span>{label} : </span>
-      <div>
+       <div>
         <label htmlFor={"color-input-" + value} className="flex gap-1 items-center border rounded-md p-1" >
           <div style={{ backgroundColor: value }} className="w-[20px] h-[20px] rounded-md"></div>
           <div>{value}</div>
@@ -169,6 +168,6 @@ function ColorInput(props) {
       >
         X
       </button>
-    </div>
+   </div>
   );
 }

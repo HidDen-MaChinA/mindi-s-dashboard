@@ -1,11 +1,12 @@
 import DashBoardLayout from "../components/dashboard/layout";
 import { useState, useEffect,useReducer  } from "react";
-import { Product } from "../components/dashboard/ProductManagement/Product";
-import { ProductsWrapper } from "../components/dashboard/ProductManagement/ProductsWrapper";
+import { ProductsTable } from "../components/dashboard/ProductManagement/ProductsTable";
 import { ProductsTableHeader } from "../components/dashboard/ProductManagement/ProductsTableHeader";
 import { ProductsTableBody } from "../components/dashboard/ProductManagement/ProductsTableBody";
 import ColorsInput from "../components/dashboard/ProductManagement/ColorsInput";
 import CreateProductForm from "../components/dashboard/ProductManagement/CreateProductForm";
+import Modal from "../components/Modal";
+import { ProductTableRow } from "../components/dashboard/ProductManagement/ProductTableRow";
 
 
 const reducer = (state, action)=>{
@@ -16,11 +17,15 @@ const reducer = (state, action)=>{
       }
     case("SET_STOCK"):
       return {
-        ...state, stock: action.value
+        ...state, stock: parseInt(action.value)
       }
     case("SET_DESCRIPTION"):
       return {
         ...state, description: action.value
+      }
+    case("SET_PRICE"):
+      return {
+        ...state, price: action.value
       }
     case("SET_TYPE"):
       return {
@@ -33,7 +38,8 @@ const reducer = (state, action)=>{
 }
 const productInitialState = {
   reference: "",
-  stock: "",
+  stock: 0,
+  price: 0,
   description: "",
   type: ""
 }
@@ -106,7 +112,8 @@ export default function ProductManagement() {
     window.dashboard
       .createProduct({
         reference: productFormState.reference,
-        stock: productFormState.stock,
+        stock: parseInt(productFormState.stock),
+        price: parseInt(productFormState.price),
         description: productFormState.description,
         type: productFormState.type,
         colors: colors,
@@ -127,38 +134,49 @@ export default function ProductManagement() {
   return (
     <DashBoardLayout focused="Products">
       <div>
-        <CreateProductForm
-          addNewColor={addNewColor}
-          colors={colors}
-          removeColor={removeColor}
-          setColors={setColors}
-          onSubmit={saveProduct}
-          state={productFormState}
-          dispatch={productFormDispatch}
-        />
+        <Modal button={
+          <CreateProductButton>
+            Create
+          </CreateProductButton>
+        }>
+          <CreateProductForm
+            addNewColor={addNewColor}
+            colors={colors}
+            removeColor={removeColor}
+            setColors={setColors}
+            onSubmit={saveProduct}
+            state={productFormState}
+            dispatch={productFormDispatch}
+          />
+        </Modal>
       </div>
       <div style={{ padding: "10px" }}>
-        <ProductsWrapper>
+        <ProductsTable>
           <ProductsTableHeader>
-            <th>Reference</th>
+            <th className="text-left">Reference & Price</th>
+            <th className="text-left">Type</th>
             <th>Stock</th>
-            <th>Type</th>
             <th>Colors</th>
+            <th>Actions</th>
           </ProductsTableHeader>
           <ProductsTableBody>
-            {productsFound.map((product, index) => {
+            {productsFound.map((product) => {
               return (
-                <Product
+                <ProductTableRow
                   product={product}
-                  variant={index % 2 === 0}
                   key={"productLine-" + product.id}
                 />
               );
             })}
           </ProductsTableBody>
-        </ProductsWrapper>
+        </ProductsTable>
       </div>
     </DashBoardLayout>
   );
 }
 
+function CreateProductButton(props){
+  return (
+    <button {...props} className="duration-[500ms] py-2 px-3 hover:brightness-90 rounded-lg bg-blue-500 text-white" />
+  )
+}

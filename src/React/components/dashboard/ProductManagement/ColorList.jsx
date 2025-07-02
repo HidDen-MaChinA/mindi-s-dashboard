@@ -3,7 +3,8 @@ import {useEffect} from "react";
 export function ColorList(props){
   const {colors} = props;
   return (
-    <td className="color-list-wrapper">
+    <td>
+      <div className="flex justify-center">
         {
             colors &&
             colors.map((color, i)=>{
@@ -12,6 +13,7 @@ export function ColorList(props){
                 )
             })
         }
+      </div>
     </td>
   )
 }
@@ -19,7 +21,7 @@ export function ColorList(props){
 export function Color(props){
     const {color} = props;
    return (
-    <div className="overflow-hidden flex h-[30px] w-[70px] border shadow-sm rounded-lg" >
+    <div className="overflow-hidden flex h-[20px] w-[40px] border shadow-sm rounded-lg" >
         {
             color.colorFragments.map((colorFragment, i)=>{
                 return <ColorFragment key={"color-fragment-"+colorFragment+"-"+i} colorFragment={colorFragment}/>
