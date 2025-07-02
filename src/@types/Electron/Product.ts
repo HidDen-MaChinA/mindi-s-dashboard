@@ -2,7 +2,6 @@ export type Product = {
     id: string
     reference: string
     stock: number
-    description: string
     price: number
     type: string
     colors: ProductColor[]
