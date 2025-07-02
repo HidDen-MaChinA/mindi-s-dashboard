@@ -155,6 +155,7 @@ export default function OrdersManagement() {
               <th>Total</th>
               <th>Product Number</th>
               <th>Status</th>
+              <th>Actions</th>
             </OrdersTableHeader>
             <OrdersTableBody>
               {
@@ -165,7 +166,7 @@ export default function OrdersManagement() {
                   return order.name.match(search);
                 }).map((order)=>{
                   return (
-                    <OrderRow key={"table-orders-" + order.id} order={order}/>
+                    <OrderRow setShouldReRender={setShouldReRender} key={"table-orders-" + order.id} order={order}/>
                   )
                 })    
               }
