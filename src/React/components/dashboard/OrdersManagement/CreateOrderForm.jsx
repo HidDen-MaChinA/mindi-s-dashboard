@@ -3,20 +3,26 @@ import OrderProduct from "./OrderProduct";
 
 
 function ComputedTotal(props){
-    const {products} = props
+    const {formOrderState} = props
+    const {products} = formOrderState
     const [value, setValue] = useState(0);
     useEffect(()=>{
         const productsTotalPrices = products.map((product)=>{
             const price = product.price;
-            const totalProductNumber = product.priceBags.reduce((a,b)=>a.productNumber + b.productNumber)
+            const totalProductNumber = product.priceBags.map(priceBag=>priceBag.productNumber).reduce((a,b)=>a+ b)
             return price * totalProductNumber;
         })
         const total = productsTotalPrices.reduce((a,b)=>a+b);
         setValue(total)
-    }, [products])
+    }, [formOrderState])
     return (
-        <div>
-            {value}
+        <div className="flex">
+            <span className="bg-blue-600 text-white p-2 rounded-l-lg">
+             Total :
+            </span>
+            <span className="text-red-700 flex-1 p-2 rounded-r-xl bg-yellow-100">
+              {value} Ar
+            </span>
         </div>
     )
 }
@@ -89,9 +95,7 @@ export function CreateOrderForm(props) {
           </div>
         </div>
         <div>
-            <div>
-                <ComputedTotal products={formOrderState.products}/>
-            </div>
+            <ComputedTotal formOrderState={formOrderState}/>
             <button className="px-6 text-white mt-2 w-full py-2 rounded-xl bg-blue-600">
               save
             </button>

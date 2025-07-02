@@ -133,7 +133,8 @@ export default function ProductManagement() {
 
   return (
     <DashBoardLayout focused="Products">
-      <div>
+      <div className="flex flex-col">
+       <div className="px-2 pt-2 flex justify-end">
         <Modal button={
           <CreateProductButton>
             Create
@@ -150,7 +151,7 @@ export default function ProductManagement() {
           />
         </Modal>
       </div>
-      <div style={{ padding: "10px" }}>
+      <div className="p-2">
         <ProductsTable>
           <ProductsTableHeader>
             <th className="text-left">Reference & Price</th>
@@ -170,6 +171,8 @@ export default function ProductManagement() {
             })}
           </ProductsTableBody>
         </ProductsTable>
+      </div>
+       
       </div>
     </DashBoardLayout>
   );
