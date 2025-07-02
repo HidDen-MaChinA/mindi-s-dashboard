@@ -15,6 +15,8 @@ const reducer = (state, action) => {
       return { ...state, status: action.value };
     case "SET_PRODUCTS":
       return { ...state, products: action.value };
+    case "SET_LOCATION":
+      return { ...state, location: action.value };
     case "UPDATE_PRODUCT":
       const index = state.products.findIndex((product) => {
         return product.id === action.value.id;
@@ -31,6 +33,7 @@ const initialOrderState = {
   id: "",
   name: "",
   status: 0,
+  location: "",
   products: [
     {
       id: "",
@@ -97,7 +100,7 @@ export default function OrdersManagement() {
     window.dashboard.findAllOrders().then((foundOrders)=>{
       setOrders(foundOrders)
     })
-  })
+  }, [])
 
   const onSubmit = (e) => {
     e.preventDefault();
@@ -117,6 +120,7 @@ export default function OrdersManagement() {
     });
     console.log(arrangedProducts)
     window.dashboard.createOrder({
+      location: formOrderState.location,
       name: formOrderState.name,
       status: parseInt(formOrderState.status),
       products: arrangedProducts,

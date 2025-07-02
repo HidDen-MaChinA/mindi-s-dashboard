@@ -54,6 +54,7 @@ export class OrderHandlers {
             id: order.id,
             name: order.name,
             status: order.status,
+            location: order.location,
             products: formatedFoundProducts,
           });
         });
