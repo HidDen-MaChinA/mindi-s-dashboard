@@ -1,4 +1,5 @@
 import Modal from "../../Modal";
+import PopUp from "../../PopUp";
 
 export function OrderRow(props){
   const {order, setShouldReRender} = props;
@@ -50,7 +51,9 @@ export function OrderRow(props){
           <button className="bg-blue-500 rounded-xl py-1 px-3 text-white shadow-md">
             Info
           </button>
-          <Modal
+          <PopUp
+            onConfirm={deleteClickHandler}
+            name="Delete order"
             button={
               <button className="bg-red-500 rounded-xl py-1 px-3 text-white shadow-md">
                 Delete
@@ -59,23 +62,12 @@ export function OrderRow(props){
           >
             <div className="flex flex-col gap-2">
               <div>
-                <span className="text-xl">Delete order</span>
-              </div>
-              <div>
                 Are you sure you want to delete the order on the name of{" "}
                 <span className="text-red-500 rounded-md">{order.name}</span>
                 <div className="text-red-500 text-sm rounded-md">*remember that this action is definitif</div>
               </div>
-              <div className="flex justify-end">
-                <button
-                  onClick={deleteClickHandler}
-                  className="bg-red-500 rounded-xl py-1 px-3 text-white shadow-md"
-                >
-                  Confirm
-                </button>
-              </div>
             </div>
-          </Modal>
+          </PopUp>
         </div>
       </td>
     </tr>
