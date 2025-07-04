@@ -43,6 +43,7 @@ export default function ProductManagement() {
   const [productFormState, productFormDispatch] = useReducer(reducer, productInitialState);
   const [id, setId] = useState(1);
   const [search, setSearch] = useState("");
+  const [shouldReRender, setShouldReRender] = useState([]);
   const initialColorsState = [
     {
       id: 1,
@@ -124,7 +125,7 @@ export default function ProductManagement() {
     window.dashboard.findAllProducts().then((data) => {
       setProductsFound(data);
     });
-  }, [id]);
+  }, [id, shouldReRender]);
 
   return (
     <DashBoardLayout focused="Products">
@@ -170,6 +171,7 @@ export default function ProductManagement() {
             {productsFound.filter((product)=>product.reference.match(search)).map((product) => {
               return (
                 <ProductTableRow
+                  setShouldReRender={setShouldReRender}
                   product={product}
                   key={"productLine-" + product.id}
                 />
