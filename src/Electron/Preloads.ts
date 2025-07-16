@@ -27,5 +27,8 @@ contextBridge.exposeInMainWorld('dashboard', {
     },
     findAllOrders: async () => {
       return await ipcRenderer.invoke("orders:findAllOrders");
+    },
+    findOrderById: async (id: string) => {
+      return await ipcRenderer.invoke("orders:findById", id);
     }
 })

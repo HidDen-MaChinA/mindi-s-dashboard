@@ -5,10 +5,17 @@ import { Product } from '@electron-types/Product';
 
 export class OrderHandlers {
   public findAllOrdersHandler (){
-      ipcMain.handle("orders:findAllOrders", (event) => {
+      ipcMain.handle("orders:findAllOrders",async (event) => {
         const orders = new JsonModel<Order>("orders");
         return orders.findAll();
       });
+  }
+  
+  public findOrderById (){
+    ipcMain.handle("orders:findById", async (event, orderId: string) => {
+      const orders = new JsonModel<Order>("orders");
+      return await orders.findById(orderId);
+    })
   }
   
   public deleteOrderHandler = () => {

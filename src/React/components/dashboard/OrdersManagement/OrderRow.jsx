@@ -1,8 +1,10 @@
+import { useNavigate } from "react-router-dom";
 import Modal from "../../Modal";
 import PopUp from "../../PopUp";
 
 export function OrderRow(props){
   const {order, setShouldReRender} = props;
+  const navigate = useNavigate();
   const statues = [
     {
       label: "Prod",
@@ -26,6 +28,10 @@ export function OrderRow(props){
       setShouldReRender([])
     });
   }
+  const moreInfoClickHandler = (event, id) => {
+    event.preventDefault();
+    navigate("/order/"+id);
+  }
   console.log(order)
   return (
     <tr className="border-b">
@@ -48,7 +54,7 @@ export function OrderRow(props){
       </td>
       <td>
         <div className="flex justify-center gap-2">
-          <button className="bg-blue-500 rounded-xl py-1 px-3 text-white shadow-md">
+          <button onClick={(e)=>{moreInfoClickHandler(e, order.id)}} className="bg-blue-500 rounded-xl py-1 px-3 text-white shadow-md">
             Info
           </button>
           <PopUp

@@ -34,7 +34,7 @@ export default function PopUp(props) {
                   {children}
               </div>
               <div className="flex gap-2 justify-end">
-                  <button onClick={()=>{setOpened(false)}} className="bg-white border hover:brightness-110 duration-[200ms] border-blue-800 text-blue-700 rounded-xl py-1 px-3 text-white shadow-md">
+                  <button onClick={()=>{setOpened(false)}} className="bg-white border hover:brightness-110 duration-[200ms] border-blue-600 text-blue-800 rounded-xl py-1 px-3 shadow-md">
                     Cancel
                   </button>
                   <button onClick={onConfirm} className="bg-red-500 rounded-xl py-1 hover:brightness-110 duration-[200ms] px-3 text-white shadow-md">

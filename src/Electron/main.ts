@@ -26,6 +26,7 @@ function createWindow() {
     orderHandlers.crupdateOrderHandler();
     orderHandlers.findAllOrdersHandler();
     orderHandlers.deleteOrderHandler();
+    orderHandlers.findOrderById();
     // mainWindow.webContents.openDevTools(); // Optional: Enable DevTools
 
     mainWindow.on('closed', function() {
