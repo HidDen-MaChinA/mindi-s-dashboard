@@ -27,12 +27,17 @@ const reducer = (state, action)=>{
       return {
         ...state, type: action.value
       }
+    case("SET_IMAGE"):
+      return {
+        ...state, image: action.value
+      }
     case("FLUSH"):
       return productInitialState;
       
   }
 }
 const productInitialState = {
+  image: null,
   reference: "",
   stock: 0,
   price: 0,
@@ -105,7 +110,7 @@ export default function ProductManagement() {
   };
   const saveProduct = (e) => {
     e.preventDefault();
-    
+    productFormState.image.arrayBuffer().then((buff)=>{
     window.dashboard
       .createProduct({
         reference: productFormState.reference,
@@ -113,12 +118,14 @@ export default function ProductManagement() {
         price: parseInt(productFormState.price),
         type: productFormState.type,
         colors: colors,
+        image: buff
       })
       .then(() => {
         setId((_) => _ + 1);
         productFormDispatch({type: "FLUSH"});
         setColors(initialColorsState)
       });
+    })
   };
 
   useEffect(() => {
@@ -161,6 +168,7 @@ export default function ProductManagement() {
       <div className="p-2">
         <ProductsTable>
           <ProductsTableHeader>
+            <th></th>
             <th className="text-left">Reference & Price</th>
             <th className="text-left">Type</th>
             <th>Stock</th>

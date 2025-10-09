@@ -12,6 +12,11 @@ export function ProductTableRow(props){
   return (
     <tr className="border-b border-b-gray-300">
       <td>
+        <div className="bg-gray-300 mr-3 rounded-xl">
+          <img src={product.image} width={100} height={100} alt="" />
+        </div>
+      </td>
+      <td>
         <span>
           <div className="text-lg text-left">{product.reference}</div>
           <div className="text-sm text-red-500">{product.price} Ar</div>

@@ -4,6 +4,7 @@ export type Product = {
     stock: number
     price: number
     type: string
+    image: ArrayBuffer
     colors: ProductColor[]
 }
 
@@ -16,4 +17,14 @@ export type ProductColor = {
 export type ColorFragment = {
     id: number
     color: string
+}
+
+export type ProductSaved =  {
+    image: string
+    id: string
+    reference: string
+    stock: number
+    price: number
+    type: string
+    colors: ProductColor[]
 }

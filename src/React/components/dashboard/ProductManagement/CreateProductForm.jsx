@@ -1,3 +1,4 @@
+import React from "react";
 import ColorsInput from "./ColorsInput";
 import "./CreateProductForm.css";
 
@@ -26,6 +27,18 @@ export default function CreateProductForm(props) {
               handleChange(e, "SET_TYPE");
             }}
           />
+          <div className="w-full">
+            <div>Image</div>
+            <input type="file" id="image-input" onChange={(e)=>{
+              const file = e.target.files[0];
+              if(file){
+                dispatch({type: "SET_IMAGE", value: file})
+              }
+            }} hidden />
+            <div className="w-full">
+              <label htmlFor="image-input" className="flex text-gray-400 w-full px-3 w-full mt-1 py-1 border rounded-lg shadow-md">Add an image</label>
+            </div>
+          </div>
           <CreateProductInput
             value={state.stock}
             placeholder="0"

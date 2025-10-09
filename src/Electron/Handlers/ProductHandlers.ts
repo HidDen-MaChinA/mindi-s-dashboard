@@ -1,12 +1,20 @@
+import { FileHandler } from './../utils/FileHandler';
 import { ipcMain } from "electron";
 import { JsonModel } from "../JsonDataPersistance/JsonModel";
-import { Product } from "../../@types/Electron/Product";
+import { Product, ProductSaved } from "../../@types/Electron/Product";
 
 export class ProductHandlers {
   public createProductHandler = () => {
-    ipcMain.handle("products:createProduct", (event, product) => {
-      const jsonModel = new JsonModel<Product>("products");
-      return jsonModel.crupdate(product);
+    ipcMain.handle("products:createProduct", async (event, product: Product) => {
+      const jsonModel = new JsonModel<ProductSaved>("products");
+      const fileHandler = new FileHandler();
+      if(!product.image){
+        return jsonModel.crupdate({...product, image: ""})
+      }
+      return fileHandler.saveFile("jpg", product.image).then((fileName)=>{
+        const toSave: ProductSaved = {...product, image: fileName}
+        return jsonModel.crupdate(toSave)
+      });
     });
   };
   public updateProductHandler = () => {
