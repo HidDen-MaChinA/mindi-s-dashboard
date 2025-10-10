@@ -128,7 +128,7 @@ export default function ProductManagement() {
   }, [id, shouldReRender]);
 
   return (
-    <DashBoardLayout focused="Products">
+    <DashBoardLayout focused="Products>Local">
       <div className="flex flex-col">
        <div className="px-2 pt-2 flex justify-between">
           <div className="flex bg-blue-500 p-2 gap-2 rounded-xl  items-center">
@@ -167,6 +167,7 @@ export default function ProductManagement() {
             <th>Stock</th>
             <th>Colors</th>
             <th>Actions</th>
+            <th>status</th>
           </ProductsTableHeader>
           <ProductsTableBody>
             {productsFound.filter((product)=>product.reference.match(search)).map((product) => {

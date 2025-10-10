@@ -13,7 +13,7 @@ function App() {
       <Routes>
         <Route path='/' Component={Analytics}/>
         <Route path='/orders/management' Component={OrdersManagement}/>
-        <Route path='/products/management' Component={ProductManagement}/>
+        <Route path='/products/management/local' Component={ProductManagement}/>
         <Route path='/order/:id' Component={OrderMoreInfo}/>
       </Routes>
     </BrowserRouter>

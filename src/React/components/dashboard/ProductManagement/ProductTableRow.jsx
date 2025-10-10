@@ -6,6 +6,7 @@ import "./Product.css";
 export function ProductTableRow(props){
   const {product, setShouldReRender} = props;
   const [base64Image, setBase64Image] = useState(null);
+  const [status, setStatus] = useState(0);
   useEffect(()=>{
       window.dashboard.loadImageAsBase64(product).then((productImageLoaded)=>{
         console.log(productImageLoaded)
@@ -40,16 +41,16 @@ export function ProductTableRow(props){
       </td>
       <ColorList colors={product.colors} />
       <td className="">
-        <div className="flex justify-center gap-3">
-          <button className="bg-blue-500 rounded-xl py-1 px-3 text-white shadow-md">
-            Info
+        <div className="flex justify-center gap-1">
+          <button className="rounded-xl hover:shadow-lg p-2 duration-[500ms] text-white">
+              <img className="min-w-[20px] min-h-[20px]" src="/assets/oeil.svg" width={20} height={20} alt="" />
           </button>
           <PopUp
             onConfirm={deleteClickHandler}
             name="Delete product"
             button={
-              <button className="bg-red-500 rounded-xl py-1 px-3 text-white shadow-md">
-                Delete
+              <button className="rounded-xl p-2 duration-[500ms] hover:shadow-lg">
+                <img className="min-w-[20px] min-h-[20px]" src="/assets/poubelle.svg" width={20} height={20} alt="" />
               </button>
             }
           >
@@ -71,6 +72,24 @@ export function ProductTableRow(props){
           </PopUp>
         </div>
       </td>
+      <td>
+            <div className="[&_div]:rounded-xl">
+              <StatusControl status={status} product={product} />
+            </div>
+      </td>
     </tr>
   );
+}
+
+
+function StatusControl(props){
+  const {status, product} = props;
+  switch (status){
+    case 0:
+      return <div className="bg-gray-500 p-2 text-white">Unkown</div>
+    case 1:
+      return <div className="bg-gray-500 p-2 text-white">Local</div>
+    case 2:
+      return <div className="bg-gray-500 p-2 text-white">Production</div>
+  }
 }

@@ -41,4 +41,9 @@ export class ProductHandlers {
         return await loadImageAsBase64(product);
       })
     }
+    public checkProductsStatus = ()=>{
+      ipcMain.handle("products:checkProductsStatus", async (event, products_id: string[])=> {
+        //check if the products_ids are found in the remote server database then return all the found products
+      })
+    }
 }

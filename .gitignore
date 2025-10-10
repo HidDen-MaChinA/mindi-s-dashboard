@@ -9,6 +9,7 @@ out
 # testing
 /coverage
 public/JsonDatabase
+public/images
 
 # production
 /build
