@@ -2,6 +2,7 @@ import { FileHandler } from './../utils/FileHandler';
 import { ipcMain } from "electron";
 import { JsonModel } from "../JsonDataPersistance/JsonModel";
 import { Product, ProductSaved } from "../../@types/Electron/Product";
+import { loadImage, loadImageAsBase64 } from '../utils/ProductImageLoader';
 
 export class ProductHandlers {
   public createProductHandler = () => {
@@ -31,8 +32,13 @@ export class ProductHandlers {
     };
     public findAllProductHandler = () => {
       ipcMain.handle("products:findAllProducts", (event) => {
-        const jsonModel = new JsonModel<Product>("products");
-        return jsonModel.findAll();
+        const jsonModel = new JsonModel<ProductSaved>("products");
+        return jsonModel.findAll()
       });
     };
+    public loadImage = ()=>{
+      ipcMain.handle("product:loadImage", async (event, product: ProductSaved)=> {
+        return await loadImageAsBase64(product);
+      })
+    }
 }

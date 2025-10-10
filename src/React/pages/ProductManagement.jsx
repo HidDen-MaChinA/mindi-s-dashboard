@@ -63,14 +63,7 @@ export default function ProductManagement() {
   ]
   const [colors, setColors] = useState(initialColorsState);
 
-  const [productsFound, setProductsFound] = useState([
-    {
-      reference: "FCDFD",
-      stock: 2,
-      description: "something",
-      type: "macramer",
-    },
-  ]);
+  const [productsFound, setProductsFound] = useState([ ]);
 
   const addNewColor = () => {
     const lastColorFragmentId = colors[colors.length - 1].id;

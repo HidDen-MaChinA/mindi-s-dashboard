@@ -18,7 +18,7 @@ export class FileHandler {
     })
   }
   async loadFile(fileName: string){
-    return await new Promise((res, rej) => {
+    return await new Promise<Buffer>((res, rej) => {
       readFile(this.getPath() + fileName, (err, data) => {
         if(err){
             rej(err)

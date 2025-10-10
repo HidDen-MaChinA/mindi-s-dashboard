@@ -1,5 +1,5 @@
 import { CreateOrder } from "@electron-types/Order";
-import { Product } from "@electron-types/Product";
+import { Product, ProductSaved } from "@electron-types/Product";
 
 const { contextBridge, ipcRenderer } = require("electron");
 
@@ -30,5 +30,8 @@ contextBridge.exposeInMainWorld('dashboard', {
     },
     findOrderById: async (id: string) => {
       return await ipcRenderer.invoke("orders:findById", id);
+    },
+    loadImageAsBase64: async (product: ProductSaved) => {
+      return await ipcRenderer.invoke("product:loadImage", product);
     }
 })

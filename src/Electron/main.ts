@@ -23,6 +23,7 @@ function createWindow() {
     productHandlers.createProductHandler();
     productHandlers.updateProductHandler();
     productHandlers.findAllProductHandler();
+    productHandlers.loadImage();
     orderHandlers.crupdateOrderHandler();
     orderHandlers.findAllOrdersHandler();
     orderHandlers.deleteOrderHandler();
