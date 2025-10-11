@@ -1,7 +1,24 @@
-import { Product } from '@electron-types/Product';
+import { CreateProduct } from './@types/CreateProduct';
+
+
+export function useProductClient(){
+    return new ProductClient();
+}
 
 export class ProductClient {
-    public create(product: Product){
+    public async create(product: CreateProduct){
+
+    }
+    public async update(product: CreateProduct){
+        
+    }
+    public async findAll(arg: {page: number} = {page: 1}){
+
+    }
+    public async delete(arg:{productId: string}){
+
+    }
+    constructor(){
         
     }
 }

@@ -1,6 +1,6 @@
 export type Product = {
     id: string
-    reference: string
+    name: string
     stock: number
     price: number
     type: string
@@ -22,7 +22,7 @@ export type ColorFragment = {
 export type ProductSaved =  {
     image: string
     id: string
-    reference: string
+    name: string
     stock: number
     price: number
     type: string

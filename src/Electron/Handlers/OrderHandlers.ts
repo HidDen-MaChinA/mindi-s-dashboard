@@ -57,7 +57,7 @@ export class OrderHandlers {
             });
             return {
               id: foundProduct.id,
-              reference: foundProduct.reference,
+              reference: foundProduct.name,
               type: foundProduct.type,
               price: foundProduct.price,
               priceBags: priceBags,
