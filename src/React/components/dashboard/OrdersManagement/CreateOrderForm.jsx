@@ -121,7 +121,7 @@ export function CreateOrderForm(props) {
               if(search === ""){
                 return true;
               }
-              const result = each.reference.match(search);
+              const result = each.name.match(search);
               console.log(result)
               return result;
             })

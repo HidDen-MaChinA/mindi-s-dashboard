@@ -25,10 +25,6 @@ export default function DashBoardLayout(props){
         href: "/products/management/local",
         subs: [
           { name: "Local", href: "/products/management/local" },
-          {
-            name: "Production ready",
-            href: "/products/management/production-ready",
-          },
           { name: "In Production", href: "/products/management/in-production" },
         ],
       }, { name: "Orders", href: "/orders/management", subs: [] },

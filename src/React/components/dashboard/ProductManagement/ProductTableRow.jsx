@@ -21,15 +21,23 @@ export function ProductTableRow(props){
   return (
     <tr className="border-b border-b-gray-300">
       <td className="pt-2 pb-2">
-        <div className="bg-gray-300 flex justify-center items-center overflow-hidden h-[120px] w-[120px] mr-3 rounded-xl">
-          {
-            base64Image ? <img style={{transform: "scale(1.2)"}} src={`data:image/jpg;base64,${base64Image}`} width={100} height={100} alt="" /> : <div>loading...</div>
-          }
+        <div className="bg-gray-300 flex justify-center items-center overflow-hidden h-[80px] w-[80px] mr-3 rounded-xl">
+          {base64Image ? (
+            <img
+              style={{ transform: "scale(1.2)" }}
+              src={`data:image/jpg;base64,${base64Image}`}
+              width={80}
+              height={80}
+              alt=""
+            />
+          ) : (
+            <div>loading...</div>
+          )}
         </div>
       </td>
       <td>
         <span>
-          <div className="text-lg text-left">{product.reference}</div>
+          <div className="text-lg text-left">{product.name}</div>
           <div className="text-sm text-red-500">{product.price} Ar</div>
         </span>
       </td>
@@ -43,14 +51,26 @@ export function ProductTableRow(props){
       <td className="">
         <div className="flex justify-center gap-1">
           <button className="rounded-xl hover:shadow-lg p-2 duration-[500ms] text-white">
-              <img className="min-w-[20px] min-h-[20px]" src="/assets/oeil.svg" width={20} height={20} alt="" />
+            <img
+              className="min-w-[20px] min-h-[20px]"
+              src="/assets/oeil.svg"
+              width={20}
+              height={20}
+              alt=""
+            />
           </button>
           <PopUp
             onConfirm={deleteClickHandler}
             name="Delete product"
             button={
               <button className="rounded-xl p-2 duration-[500ms] hover:shadow-lg">
-                <img className="min-w-[20px] min-h-[20px]" src="/assets/poubelle.svg" width={20} height={20} alt="" />
+                <img
+                  className="min-w-[20px] min-h-[20px]"
+                  src="/assets/poubelle.svg"
+                  width={20}
+                  height={20}
+                  alt=""
+                />
               </button>
             }
           >
@@ -58,7 +78,7 @@ export function ProductTableRow(props){
               <div>
                 Are you sure you want to delete the product referenced as{" "}
                 <span className="text-red-500 rounded-md">
-                  {product.reference} ?
+                  {product.name} ?
                 </span>
                 <div className="text-red-500 text-sm rounded-md">
                   *remember that this action is definitif
@@ -71,11 +91,6 @@ export function ProductTableRow(props){
             </div>
           </PopUp>
         </div>
-      </td>
-      <td>
-            <div className="[&_div]:rounded-xl">
-              <StatusControl status={status} product={product} />
-            </div>
       </td>
     </tr>
   );

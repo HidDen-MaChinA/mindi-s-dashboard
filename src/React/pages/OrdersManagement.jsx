@@ -64,7 +64,7 @@ function productToFormProduct(product) {
   const priceBags = product.colors.map((color) => {
     return {
       color: {
-        id: color.id + "-" + product.reference + "-" + color.name,
+        id: color.id + "-" + product.name + "-" + color.name,
         name: color.name,
         colorFragments: color.colorFragments,
       },
@@ -74,7 +74,7 @@ function productToFormProduct(product) {
   const toReturn = {
     id: product.id,
     name: product.name,
-    reference: product.reference,
+    reference: product.name,
     type: product.type,
     price: product.price,
     priceBags: priceBags,

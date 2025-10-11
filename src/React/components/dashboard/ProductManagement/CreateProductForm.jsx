@@ -1,9 +1,10 @@
-import React from "react";
+import React, { useState } from "react";
 import ColorsInput from "./ColorsInput";
 import "./CreateProductForm.css";
 
 export default function CreateProductForm(props) {
   const { state, dispatch, onSubmit, removeColor,addNewColor , colors, setColors } = props;
+  const [image, setImage] = useState(null);
   const handleChange = (e, action) => {
       dispatch({ type: action, value: e.target.value });
   };
@@ -11,12 +12,35 @@ export default function CreateProductForm(props) {
     <div className="relative">
       <div className="flex w-full">
       <form className="flex flex-col gap-1 p-2" onSubmit={onSubmit} >
+          <div className="w-full flex flex-col gap-2">
+            <div className="w-full flex justify-center">
+              <div className="w-[150px] h-[150px] relative overflow-hidden justify-center items-center bg-gray-300 rounded-xl flex">
+                {
+                  image && <img src={image} height={150} width={150} className="absolute" alt="" />
+                }
+              </div>
+            </div>
+            <input type="file" id="image-input" onChange={(e)=>{
+              const file = e.target.files[0];
+              if(file){
+                dispatch({type: "SET_IMAGE", value: file})
+                setImage(URL.createObjectURL(file));
+              }
+            }} hidden />
+            <div className="w-full">
+              <label htmlFor="image-input" className="flex text-gray-400 w-full px-3 w-full mt-1 py-1 border rounded-lg shadow-md">
+                <p className="w-full text-center">
+                  Add an image
+                </p>
+              </label>
+            </div>
+          </div>
           <CreateProductInput
-            value={state.reference}
-            placeholder="MCR071"
-            label={"Reference :"}
+            value={state.name}
+            placeholder="Nom..."
+            label={"Nom :"}
             onChange={(e) => {
-              handleChange(e, "SET_REFERENCE");
+              handleChange(e, "SET_NAME");
             }}
           />
           <CreateProductInput
@@ -27,18 +51,6 @@ export default function CreateProductForm(props) {
               handleChange(e, "SET_TYPE");
             }}
           />
-          <div className="w-full">
-            <div>Image</div>
-            <input type="file" id="image-input" onChange={(e)=>{
-              const file = e.target.files[0];
-              if(file){
-                dispatch({type: "SET_IMAGE", value: file})
-              }
-            }} hidden />
-            <div className="w-full">
-              <label htmlFor="image-input" className="flex text-gray-400 w-full px-3 w-full mt-1 py-1 border rounded-lg shadow-md">Add an image</label>
-            </div>
-          </div>
           <CreateProductInput
             value={state.stock}
             placeholder="0"

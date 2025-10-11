@@ -31,7 +31,7 @@ export function PriceBagColorRadioInput(props) {
                 setSelected(value);
               },
               value: priceBag.color.name,
-              name: product.reference,
+              name: product.name,
               product: undefined,
               setPriceBags: undefined,
               priceBag: undefined,
@@ -48,7 +48,7 @@ export function PriceBagColorRadioInput(props) {
           <div className="flex flex-col gap-3 mt-3">
             <div>
               <span>how many </span>
-              <span className="text-blue-800">{product.reference}</span>
+              <span className="text-blue-800">{product.name}</span>
               <span> with </span>
               <span className="text-blue-800">{priceBag.color.name}</span>
               <span> color ?</span>

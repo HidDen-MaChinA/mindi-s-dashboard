@@ -11,9 +11,9 @@ import { ProductTableRow } from "../components/dashboard/ProductManagement/Produ
 
 const reducer = (state, action)=>{
   switch(action.type){
-    case("SET_REFERENCE"):
+    case("SET_NAME"):
       return {
-        ...state, reference: action.value
+        ...state, name: action.value
       }
     case("SET_STOCK"):
       return {
@@ -38,13 +38,13 @@ const reducer = (state, action)=>{
 }
 const productInitialState = {
   image: null,
-  reference: "",
+  name: "",
   stock: 0,
   price: 0,
   type: ""
 }
 
-export default function ProductManagement() {
+export default function ProductManagementLocal() {
   const [productFormState, productFormDispatch] = useReducer(reducer, productInitialState);
   const [id, setId] = useState(1);
   const [search, setSearch] = useState("");
@@ -106,7 +106,7 @@ export default function ProductManagement() {
     productFormState.image.arrayBuffer().then((buff)=>{
     window.dashboard
       .createProduct({
-        reference: productFormState.reference,
+        reference: productFormState.name,
         stock: parseInt(productFormState.stock),
         price: parseInt(productFormState.price),
         type: productFormState.type,
@@ -162,15 +162,14 @@ export default function ProductManagement() {
         <ProductsTable>
           <ProductsTableHeader>
             <th></th>
-            <th className="text-left">Reference & Price</th>
+            <th className="text-left">Name & Price</th>
             <th className="text-left">Type</th>
             <th>Stock</th>
             <th>Colors</th>
             <th>Actions</th>
-            <th>status</th>
           </ProductsTableHeader>
           <ProductsTableBody>
-            {productsFound.filter((product)=>product.reference.match(search)).map((product) => {
+            {productsFound.filter((product)=>product.name.match(search)).map((product) => {
               return (
                 <ProductTableRow
                   setShouldReRender={setShouldReRender}

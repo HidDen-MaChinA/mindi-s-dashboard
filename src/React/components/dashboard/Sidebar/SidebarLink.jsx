@@ -8,7 +8,7 @@ export function SidebarLink(props){
           <a
             style={{
               backgroundColor: focused.name === route.name ? "white" : "",
-              color: focused ? "black" : "",
+              color: focused.name === route.name ? "var(--color-one)" : "white",
             }}
             className="text-white p-3 flex w-full"
             href={route.href}
@@ -19,29 +19,29 @@ export function SidebarLink(props){
     }
     return (
       <div>
-        <div 
-            style={{
-              backgroundColor: focused.name === route.name ? "white" : "",
-              color: focused ? "black" : "",
-            }}
-        >
+        <div>
             <button
-              className="p-3 flex items-center overflow-hidden relative w-full text-start"
+              className="p-3 flex text-white items-center overflow-hidden relative w-full text-start"
               onClick={() => {
                 setOpened((_) => !_);
               }}
             >
               {route.name}
-              <img
-                src="/assets/angle-gauche.svg"
-                style={{
-                    transform: opened ? "rotate(268deg)" : "rotate(180deg)"
-                }}
-                className="min-w-[15px] min-h-[15px] duration-[500ms] absolute right-3"
-                width={15}
-                height={15}
-                alt=""
-              />
+              <div className="absolute right-3 flex flex-row gap-2">
+                {
+                  focused.name === route.name && <div className="w-[10px] mt-1 h-[10px] rounded-full bg-white" />
+                }
+                <img
+                  src="/assets/angle-gauche.svg"
+                  style={{
+                      transform: opened ? "rotate(268deg)" : "rotate(180deg)"
+                  }}
+                  className="min-w-[15px] min-h-[15px] duration-[500ms] "
+                  width={15}
+                  height={15}
+                  alt=""
+                />
+              </div>
         </button>
 
         </div>
@@ -60,8 +60,8 @@ export function SidebarLink(props){
                     color:
                       focused.name === route.name &&
                       focused.sub.name === subroute.name
-                        ? "var(--color-one-darker)"
-                        : "",
+                        ? "var(--color-one)"
+                        : "white",
                   }}
                 >
                   <a
