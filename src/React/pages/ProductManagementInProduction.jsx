@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import DashBoardLayout from "../components/dashboard/layout";
 import { ProductsTable } from "../components/dashboard/ProductManagement/ProductsTable";
 import { ProductsTableBody } from "../components/dashboard/ProductManagement/ProductsTableBody";
@@ -10,8 +10,8 @@ export default function ProductManagementInProduction() {
   const [search, setSearch] = useState("");
   const [productsFound, setProductsFound] = useState([]);
   const [page, setPage] = useState(1);
+  const ProductClient = useProductClient();
   useEffect(() => {
-    const ProductClient = useProductClient();
     ProductClient.findAll({ page: page }).then(setProductsFound);
   }, [page]);
   return (

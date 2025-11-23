@@ -57,6 +57,8 @@ export class OrderHandlers {
             });
             return {
               id: foundProduct.id,
+              name: foundProduct.name,
+              image: foundProduct.image,
               reference: foundProduct.name,
               type: foundProduct.type,
               price: foundProduct.price,

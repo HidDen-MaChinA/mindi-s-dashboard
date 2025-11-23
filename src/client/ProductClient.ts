@@ -13,7 +13,7 @@ export class ProductClient {
         
     }
     public async findAll(arg: {page: number} = {page: 1}){
-
+        return []
     }
     public async delete(arg:{productId: string}){
 

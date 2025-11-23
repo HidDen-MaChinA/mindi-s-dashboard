@@ -97,12 +97,12 @@ export default function CreateProductForm(props) {
   );
 }
 
-function CreateProductPriceInput(props){
+export function CreateProductPriceInput(props){
   const { label } = props;
   return (
     <div className="w-full">
       <div>{label}</div>
-      <div className="flex relative border shadow-md rounded-lg w-full">
+      <div className="flex relative border shadow-sm rounded-xl w-full">
         <input className="px-3 flex-1 py-1 border rounded-l-lg" type="text" {...{ ...props, label: undefined }} />
         <div className="h-full py-1 px-3 border rounded-r-lg">Ar</div>
       </div>

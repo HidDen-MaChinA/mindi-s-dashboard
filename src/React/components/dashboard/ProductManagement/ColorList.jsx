@@ -2,6 +2,9 @@ import {useEffect} from "react";
 
 export function ColorList(props){
   const {colors} = props;
+    useEffect(()=>{
+        console.log(colors)
+    }, [])
   return (
     <td>
       <div className="flex justify-center">
